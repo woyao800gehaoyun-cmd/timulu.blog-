@@ -1,0 +1,124 @@
+{
+  "slug": "huanqiuti",
+  "name": "环球梯",
+  "englishName": "HuanQiuTi",
+  "rank": 9,
+  "status": "active",
+  "tagline": "¥19 至 ¥52 紧凑月付区间，兼顾 420GB 进阶与 ¥96 学生年付包",
+  "lineType": "待核实（存在直连/中转等形式，待进一步确认）",
+  "lineSourceTag": "待核实",
+  "isIEPL": false,
+  "affiliateUrl": "https://horizon.huanqiutiaff.com/#/?code=T2JU9Yom",
+  "couponCode": "hq66",
+  "discountRate": 0.8,
+  "discountLabel": "8折优惠",
+  "annualStackable": true,
+  "verifiedAt": "2026-12-22",
+  "badges": ["编辑推荐第9名", "¥41.60折后420GB", "学生年付包"],
+  "suitableFor": [
+    "预算控制在 ¥15—¥42 折后月费、需求在 110GB—420GB 的日常用户",
+    "轻度查阅资料与学术检索需求的学生或办公用户"
+  ],
+  "cautions": [
+    "月付最高档为 420GB，暂无 1TB 超大流量档位",
+    "环球学生套餐（¥96/年）按年付小包规则不参与优惠码活动；线路类型待核实"
+  ],
+  "rankingReason": "排在编辑推荐榜第 9 名。环球梯的月付最高档 420GB 折后 ¥41.60/月，在中档流量价位表现紧凑，但暂缺超大流量与不限时选项，且线路构成与长期稳定性资料尚待核实。",
+  "dimensions": [
+    {
+      "key": "line",
+      "label": "线路质量与类型",
+      "statusTag": "待核实",
+      "summary": "具体直连或中转线路信息尚未核实。"
+    },
+    {
+      "key": "stability",
+      "label": "网络稳定性",
+      "statusTag": "待核实",
+      "summary": "暂无独立稳定性与晚高峰监测记录。"
+    },
+    {
+      "key": "speed",
+      "label": "速度与使用表现",
+      "statusTag": "待核实",
+      "summary": "暂无独立测速速率数据。"
+    },
+    {
+      "key": "support",
+      "label": "客服响应与处理",
+      "statusTag": "待核实",
+      "summary": "客服响应表现待进一步实测补充。"
+    },
+    {
+      "key": "value",
+      "label": "套餐价格与流量价值",
+      "statusTag": "用户提供",
+      "summary": "环球进阶 420GB 原价 ¥52/月、折后 ¥41.60/月，在中流量档具备不错的价格控制；学生年付包 ¥96/年（不参与折扣）。"
+    },
+    {
+      "key": "client",
+      "label": "客户端兼容与便利性",
+      "statusTag": "品牌公开资料",
+      "summary": "支持常见多端订阅接入方式。"
+    }
+  ],
+  "plans": [
+    {
+      "id": "hq-light",
+      "name": "环球轻享",
+      "billingCycle": "monthly",
+      "originalPrice": 19,
+      "priceUnit": "/月",
+      "trafficGB": 110,
+      "trafficDisplay": "110GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "hq-enjoy",
+      "name": "环球畅享",
+      "billingCycle": "monthly",
+      "originalPrice": 29,
+      "priceUnit": "/月",
+      "trafficGB": 200,
+      "trafficDisplay": "200GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "hq-tour",
+      "name": "环球畅游",
+      "billingCycle": "monthly",
+      "originalPrice": 39,
+      "priceUnit": "/月",
+      "trafficGB": 280,
+      "trafficDisplay": "280GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "hq-adv",
+      "name": "环球进阶",
+      "billingCycle": "monthly",
+      "originalPrice": 52,
+      "priceUnit": "/月",
+      "trafficGB": 420,
+      "trafficDisplay": "420GB/月",
+      "couponEligible": true,
+      "featured": true,
+      "note": "中档高性价比参考，折后参考价 ¥41.60/月"
+    },
+    {
+      "id": "hq-student",
+      "name": "环球学生套餐",
+      "billingCycle": "annual_small_pack",
+      "originalPrice": 96,
+      "priceUnit": "/年",
+      "trafficGB": 60,
+      "trafficDisplay": "每月60GB",
+      "monthlyReset": true,
+      "couponEligible": false,
+      "note": "年付小包不参与优惠码活动"
+    }
+  ],
+  "summary": "环球梯位列 TIMULU 排行榜第 9 名。月付价格带集中在 ¥19—¥52/月，覆盖 110GB 至 420GB，叠加优惠码 hq66 后参考价 ¥15.20—¥41.60/月，另设 ¥96/年（每月 60GB）环球学生套餐。",
+  "featuredPlanNote": "月付推荐看「环球进阶（420GB，折后 ¥41.60/月）」，轻度用户可看「环球学生套餐（¥96/年，不参与优惠码）」。",
+  "reviewSlug": "huanqiuti-review"
+}

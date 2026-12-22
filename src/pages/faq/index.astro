@@ -1,0 +1,628 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SMALL_ANNUAL_PACK_NOTICE, DISCOUNT_PRICE_DISCLAIMER } from '@data/coupons';
+
+interface FaqItem {
+  q: string;
+  a: string;
+  tags: string[];
+  link?: { text: string; url: string };
+}
+
+interface FaqGroup {
+  id: string;
+  shortTitle: string;
+  title: string;
+  desc: string;
+  items: FaqItem[];
+}
+
+const faqGroups: FaqGroup[] = [
+  {
+    id: 'billing',
+    shortTitle: '套餐与优惠码',
+    title: '一、套餐计费、流量倍率、优惠码与购买决策',
+    desc: '弄懂流量倍率、8 折优惠码、年付折上折与年付小包排除规则，避免买错档位或被低价噱头误导。',
+    items: [
+      {
+        q: '机场流量倍率是什么意思？1 倍倍率是什么意思？',
+        a: '流量倍率指你通过某个节点传输 1GB 实际数据时，服务商后台从你套餐额度中扣除的比例。1 倍倍率意味着实耗 1GB 就扣 1GB；如果某条专线节点标注 2 倍，看 1GB 视频后台就会扣 2GB；标注 0.5 倍则只扣 0.5GB。选套餐时不能只看标称总流量，还要留意自己常用的主力地区节点（如香港、新加坡、日本、美国）是否按高倍率计费。',
+        tags: ['流量倍率', '1倍倍率', '计费'],
+        link: { text: '查看套餐与每 GB 成本深度拆解', url: '/guides/budget-airport-pricing/' },
+      },
+      {
+        q: '不限时流量套餐（永久流量）是什么意思？和月付、年付有什么区别？',
+        a: '不限时流量套餐没有每月清零的时间限制，买到的总流量用完为止（如光年梯 ¥89/200GB 折后 ¥71.20，极连云 ¥399/600GB 折后 ¥319.20）。它非常适合低频查询资料或作为第二条应急备用线路；但如果按每 GB 单价算，它通常高于月付中大流量档，不适合每月稳定消耗几百 GB 的主力重度用户。同时需理性看待“永久”二字——流量有效期取决于服务商持续运营周期，不建议一次囤积过多。',
+        tags: ['不限时套餐', '永久流量', '备用机场'],
+        link: { text: '打开价格对比工具横向测算', url: '/compare/' },
+      },
+      {
+        q: '机场优惠码怎么使用？年付套餐能折上折吗？年付小包为什么不参与？',
+        a: `在服务商结账页面找到优惠码输入框，粘贴对应品牌的原始大小写优惠码（如光年梯 GNT80、极连云 JLY888、快狸 kl888 等）并点击验证即可。普通月付、不限时套餐以及明确支持叠加的年付普通套餐（如极连云 ¥96/年 限时年付套餐叠加 JLY888 后参考价 ¥76.80/年）均按 8 折（×0.8）计算；但各品牌的「年付小包」（如光年梯 ¥89/年、快狸森狸 ¥99/年、速界 ¥90/年、边缘节点 ¥89/年及其他 ¥96 年付小包）适用专项规则：${SMALL_ANNUAL_PACK_NOTICE} ${DISCOUNT_PRICE_DISCLAIMER}`,
+        tags: ['优惠码', '8折', '年付小包', '折上折'],
+        link: { text: '进入全部 11 家优惠码中心', url: '/coupons/' },
+      },
+      {
+        q: '机场年付套餐值得买吗？新手第一次买建议选什么周期？',
+        a: '如果你从未用过某家服务商，第一次强烈建议先买一个月的低档月付（例如折后 ¥12—¥16 左右），在自己常住城市的宽带、常用晚高峰时段（20:00—23:30）以及主力客户端上实测 1—2 周。确认稳定性、速度与工单服务都符合预期后，再根据自己的月均流量决定是否转年付；切忌看广告低价就盲目直接包年。',
+        tags: ['年付套餐', '新手选机', '月付试错'],
+        link: { text: '阅读 2026—2027 稳定机场选购流程', url: '/guides/stable-airport-guide/' },
+      },
+      {
+        q: '机场支持多少台设备同时在线？会限制同时在线 IP 数吗？',
+        a: '不同品牌甚至同一品牌的不同档位，对设备数或同时在线 IP 数的策略各不相同：有的限制 3—5 台设备同时在线，有的不限个人设备数但严禁把订阅分享给他人或挂在公共服务器上。开启多设备同时使用前，务必以服务商套餐详情页或用户中心最新说明为准，避免触发风控暂停订阅。',
+        tags: ['多设备', 'IP限制', '账号风控'],
+        link: { text: '查看 11 家品牌档案库', url: '/airports/' },
+      },
+      {
+        q: '每月 50GB、100GB、250GB、500GB 流量大概够干什么？',
+        a: '以常规 1 倍倍率估算：50GB—60GB/月足够日常查资料、收发邮件、使用 ChatGPT/Claude 文本对话和轻度社交；100GB—150GB/月适合每天高频办公 + 适度 1080P 视频；250GB—300GB/月可以比较宽松地覆盖远程开发、云端同步与较多视频观看；500GB—1TB/月则面向经常看 4K 流媒体、大文件下载或家庭多设备共享的重度用户。',
+        tags: ['流量估算', '套餐档位'],
+        link: { text: '按月/年周期对比 11 家套餐', url: '/compare/' },
+      },
+      {
+        q: '为什么市面上有“一元机场”“一分机场”？这种超低价靠谱吗？',
+        a: '跨境带宽、国内入口中转和海外落地服务器都有刚性成本。“一元/一分机场”通常依赖极低成本的公网直连机房、高倍率扣流、严苛限速、严重超售或短期引流补贴来维持。拿来临时应急查个网页可以，但若作为工作、AI 或长期主力，往往会在晚高峰频繁丢包、IP 被大面积风控甚至突然失联，隐性时间成本远高于省下的几块钱。',
+        tags: ['一元机场', '低价避坑', '性价比'],
+        link: { text: '深度拆解低价机场盈利套路', url: '/guides/budget-airport-pricing/' },
+      },
+      {
+        q: '月付套餐没用完的流量会结转到下个月吗？到期续费怎么算？',
+        a: '绝大多数月付及按月重置型年付套餐（如“每月 60GB”的年付小包）都会在每 30 天或自然月重置日清零当期剩余流量，不结转到下个周期；只有明确标注“不限时 / 用完为止”的按量流量包才会保留剩余流量直到耗尽。如果当月提前用完流量，通常可在后台重置流量或升级档位，具体规则以服务商面板为准。',
+        tags: ['流量重置', '流量结转', '续费'],
+        link: { text: '查看 2026—2027 排行榜总览', url: '/rankings/' },
+      },
+    ],
+  },
+  {
+    id: 'lines-ip',
+    shortTitle: '线路与 IP',
+    title: '二、线路架构、节点原理与 IP 类型',
+    desc: '厘清机场与 VPN 的本质差异、IEPL/IPLC/BGP/直连线路区别，以及原生 IP、家宽住宅 IP 与机房 IP 的辨别方法。',
+    items: [
+      {
+        q: '机场和传统商业 VPN 有什么区别？',
+        a: '传统商业 VPN（如常见海外品牌 VPN）通常使用自家闭源 App 和全局加密隧道（OpenVPN / WireGuard），在国内复杂网络环境下容易被干扰且精细分流能力弱；而「机场」提供基于开源代理协议（SS、VMess、VLESS、Trojan、Hysteria2 等）的节点订阅，配合 Clash、Shadowrocket、v2rayN、sing-box 等客户端，可实现精准国内外分流、按域名指定 AI/流媒体出口，速度与灵活性通常更适合国内日常环境。',
+        tags: ['机场与VPN区别', '基础科普'],
+        link: { text: '阅读机场与 VPN 底层原理全解', url: '/guides/network-basics-and-vpn-difference/' },
+      },
+      {
+        q: '机场节点是什么意思？为什么同一个国家/地区会列十几个节点？',
+        a: '每一个“节点”代表一组可用的代理出口配置（入口地址、转发链路、海外落地服务器与协议参数）。同一地区提供多条节点，通常是为了分担晚高峰负载、区分不同落地机房（如流媒体解锁优化与普通机房）、区分不同倍率或做线路冗余——当其中一条维护或拥堵时，你可以无缝切到同地区另一条节点。',
+        tags: ['机场节点', '负载均衡'],
+        link: { text: '阅读网络基础与节点转发原理', url: '/guides/network-basics-and-vpn-difference/' },
+      },
+      {
+        q: '直连、中转、BGP、IEPL 和 IPLC 线路有什么区别？',
+        a: '直连指本地宽带直接跨公网连接海外节点，成本最低但晚高峰国际出口易拥堵丢包；中转/BGP 通过国内多线机房作为入口转发流量，改善三网跨网互通；IPLC 与 IEPL 属于企业级点对点跨境内网专线（分别工作在 L1 物理/TDM 层与 L2 以太网层），绕过公网拥堵段，抗晚高峰波动能力通常更强，但带宽成本也明显更高。',
+        tags: ['IEPL', 'IPLC', 'BGP', '中转直连'],
+        link: { text: '阅读 IEPL/IPLC/BGP/中转直连万字科普', url: '/guides/airport-lines-iepl-iplc-bgp/' },
+      },
+      {
+        q: '家宽 IP、住宅 IP、静态住宅 IP、原生 IP 和机房 IP 有什么区别？',
+        a: '“原生 IP”强调 IP 的实际广播地区与 WHOIS 注册地区一致（反之叫广播 IP）；而“机房 IP（Hosting）”与“住宅/家宽 IP（ISP / Residential）”区分的是 ASN 归属机构类型——前者属于云厂商/数据中心，后者属于当地宽带运营商分配给家庭用户的地址段。对流媒体、电商和 AI 平台来说，IP 是否被大量共享滥用（风控分值）往往比单纯喊“原生”更重要。',
+        tags: ['原生IP', '家宽IP', '住宅IP', '机房IP'],
+        link: { text: '阅读原生 IP 与住宅 IP 完整辨别指南', url: '/guides/native-residential-isp-ip-guide/' },
+      },
+      {
+        q: '普通用户如何自己查询并判断当前节点的 IP 类型和纯净度？',
+        a: '可以通过公开网络查询工具交叉核验：用 ipinfo.io 或 bgp.tools 查看 ASN 归属是 Hosting（机房）还是 ISP（宽带运营商）；核对 WHOIS 国家与实际 GeoIP 定位是否一致；结合 Scamalytics 或 AbuseIPDB 参考该 IP 段的历史滥用记录；最后再回到你的目标业务（如 ChatGPT、Claude、Netflix）实际验证是否触发验证码或地区拦截。',
+        tags: ['判断IP类型', 'ASN查询', '风控值'],
+        link: { text: '查看工程师 5 步 IP 自查 SOP', url: '/guides/native-residential-isp-ip-guide/' },
+      },
+      {
+        q: '为什么 TIMULU 只把前三名标注为 IEPL 专线，其余品牌标为“待核实”？',
+        a: '因为我们在资料核验上坚持不夸大、不盲从。在当前已确认的品牌资料中，光年梯（第 1 名）、极连云（第 2 名）和快狸（第 3 名）明确具备 IEPL 专线资料；而第 4—11 名品牌存在直连或中转等不同线路形式，在未取得确切核实证据前，我们统一如实标注为“待核实”，绝不把所有品牌都写成专线误导消费者。',
+        tags: ['专线核实', '编辑标准'],
+        link: { text: '查看 TIMULU 评价准则与透明声明', url: '/about/' },
+      },
+    ],
+  },
+  {
+    id: 'clients-protocols',
+    shortTitle: '客户端与协议',
+    title: '三、协议选型与全平台客户端配置',
+    desc: '覆盖 Windows、macOS、iOS、Android、Linux 五大平台客户端选择、订阅导入与主流代理协议差异。',
+    items: [
+      {
+        q: 'SS、SSR、VMess、VLESS、Trojan、Hysteria2、TUIC、sing-box 怎么区分？',
+        a: 'SS（Shadowsocks / SS-2022）轻量高效，常配合专线使用；SSR 已停止维护逐渐淘汰；VMess 与 VLESS 是 V2Ray/Xray 生态核心协议，其中 VLESS 去掉了冗余加密更轻快；Trojan 伪装成标准 HTTPS 流量；Hysteria2 与 TUIC 基于 UDP/QUIC，在弱网和高丢包环境下提速明显，但可能受部分地区运营商 UDP QoS 限速；sing-box 则是新一代跨平台通用代理内核，原生兼容上述几乎全部协议。',
+        tags: ['协议对比', 'VLESS', 'Trojan', 'Hysteria2', 'sing-box'],
+        link: { text: '阅读主流代理协议原理与优劣全解', url: '/guides/proxy-protocols-ss-vless-trojan-hysteria2/' },
+      },
+      {
+        q: 'Clash 订阅地址怎么使用？Rule（规则）、Global（全局）、Direct（直连）怎么选？',
+        a: '从服务商后台复制 Clash 格式订阅链接，在 Clash Verge Rev、FlClash 或 Stash 的「配置 / Profiles」页粘贴并下载即可。日常使用 95% 场景推荐选「Rule（规则模式）」，国内网站直连、海外网站自动走代理；「Global（全局模式）」会把所有流量（含国内 App）都绕道海外，仅用于临时测试或排查分流问题；「Direct（直连模式）」则相当于暂时关闭代理。',
+        tags: ['Clash订阅', '规则模式', '分流'],
+        link: { text: '阅读 Clash 全平台从入门到分流实战教程', url: '/guides/clash-complete-guide/' },
+      },
+      {
+        q: 'iPhone / iPad 上用小火箭（Shadowrocket）、Stash 还是 Quantumult X？',
+        a: '三款均需使用外区 Apple ID 在 App Store 付费购买。新手和大多数人首选 Shadowrocket（小火箭），价格亲民、协议全、上手快；如果你习惯桌面端 Clash 生态并想复用 YAML 覆写配置，选 Stash；如果你热衷深度折腾复写脚本、去广告和自定义分流，选 Quantumult X。切记不要在系统「设置」里登录来历不明的共享 Apple ID，防锁机。',
+        tags: ['iOS', 'Shadowrocket', '小火箭', 'Stash', 'Quantumult X'],
+        link: { text: '阅读 iOS 三大客户端完整避坑与配置教程', url: '/guides/ios-shadowrocket-stash-quantumultx/' },
+      },
+      {
+        q: 'Windows 上选 Clash Verge Rev 还是 v2rayN？系统代理和 TUN 模式有什么区别？',
+        a: '偏好现代界面、Clash 规则策略组和一键 TUN 模式的选 Clash Verge Rev（基于 Mihomo 内核）；偏好轻量绿色免安装、同时管理多协议/多内核（Xray/sing-box）的选 v2rayN。「系统代理」只接管遵循 Windows 代理设置的浏览器与部分应用；「TUN 模式」通过虚拟网卡接管几乎全部软件（包括命令行、游戏、不走系统代理的桌面端软件），但开启前需先安装服务模式或以管理员权限运行。',
+        tags: ['Windows', 'Clash Verge Rev', 'v2rayN', 'TUN模式'],
+        link: { text: '阅读 Windows 客户端安装与排错指南', url: '/guides/windows-clients-clash-v2rayn/' },
+      },
+      {
+        q: 'macOS、Android 和 Linux 分别推荐哪款客户端？',
+        a: 'macOS 推荐 Clash Verge Rev Mac（免费开源）、Stash（商业原生）或 sing-box（SFM）；Android 推荐 v2rayNG（轻量稳定）、FlClash（界面现代）或 Clash Meta for Android；Linux 桌面端可用 Clash Verge Rev / FlClash，无头服务器与 Ubuntu 终端推荐 Mihomo 或 sing-box 配合 systemd 守护进程运行。',
+        tags: ['macOS', 'Android', 'Linux', 'Ubuntu'],
+        link: { text: '进入全平台客户端教程合集', url: '/guides/' },
+      },
+      {
+        q: '为什么有的订阅导入报错？第三方在线“订阅转换”安全吗？',
+        a: '常见原因是把通用 Base64 订阅直接贴进了仅支持 Clash YAML 的旧客户端，或原订阅链接包含新协议字段（如 Hysteria2 / VLESS Reality）而本地客户端内核版本太老。尽量优先使用服务商后台直接生成的对应客户端专属订阅，或升级到支持 Mihomo / sing-box 的新版客户端；避免把含个人 Token 的订阅链接随意提交给来历不明的第三方公共转换站，防止订阅泄露。',
+        tags: ['订阅转换', '订阅安全', '格式报错'],
+        link: { text: '查看订阅导入与转换避坑说明', url: '/guides/clash-complete-guide/' },
+      },
+    ],
+  },
+  {
+    id: 'ai-streaming',
+    shortTitle: 'AI 与流媒体',
+    title: '四、ChatGPT、Claude、Gemini、Codex 与流媒体',
+    desc: '针对 AI 平台风控降智、终端 CLI 代理失效以及 Netflix / Disney+ / YouTube / TikTok 地区限制的实用解答。',
+    items: [
+      {
+        q: '为什么用 ChatGPT、Claude、Gemini 或 Codex 经常提示地区不可用、频繁弹人机验证甚至被降智？',
+        a: '主流 AI 服务会同时检查出口 IP 所在国家/地区（例如香港地区通常不受支持）、该 IP 的数据中心风控评分以及短时间内是否频繁跨国跳变。如果在客户端里把 AI 流量交给了“自动测速切换”或“负载均衡”组，请求一会走香港、一会走新加坡、一会走美国，极易触发安全风控。正确做法是给 AI 域名单独建一条固定策略组，锁定到干净、受支持的地区（如美国、日本、新加坡、台湾等）。',
+        tags: ['ChatGPT', 'Claude', 'Gemini', 'Codex', 'AI机场'],
+        link: { text: '阅读 AI 机场与出口 IP 分流实战指南', url: '/guides/ai-airport-chatgpt-claude-gemini/' },
+      },
+      {
+        q: '浏览器能正常打开 ChatGPT / Claude，但终端里的 Codex CLI、Claude Code 或 Python 脚本连不上？',
+        a: '因为终端命令行（PowerShell、Zsh、Bash、WSL2）以及 Python/Node/Git 默认不读取浏览器的系统代理设置。解决方法有两种：一是开启客户端的 TUN 虚拟网卡模式实现系统级接管；二是在终端中显式导出 `HTTP_PROXY`、`HTTPS_PROXY` 和 `ALL_PROXY` 环境变量指向本地代理端口（如 `http://127.0.0.1:7897`）。',
+        tags: ['Codex', '终端代理', 'WSL2', 'Python'],
+        link: { text: '查看终端与开发工具链代理配置模板', url: '/guides/ai-airport-chatgpt-claude-gemini/' },
+      },
+      {
+        q: '为什么看 Netflix 只能搜到自制剧，或者 Disney+ / TikTok 提示地区受限？',
+        a: '流媒体平台维护着严密的商业代理 IP 库。当你的出口 IP 被识别为机房代理时，Netflix 会降级为“仅显示自制剧”，Disney+ 和 TikTok 则可能直接拒绝加载。部分机场会通过原生 IP 落地或 DNS 解锁（SNI Proxy）来实现流媒体解锁；此外还要排查本地是否开启了 IPv6 泄露或浏览器 QUIC（HTTP/3）绕过分流规则。',
+        tags: ['Netflix', 'Disney+', 'TikTok', '流媒体解锁'],
+        link: { text: '阅读流媒体解锁原理与 6 步排错清单', url: '/guides/streaming-unlock-netflix-youtube-tiktok/' },
+      },
+      {
+        q: '看 4K YouTube / Netflix 很耗流量吗？应该配多大套餐？',
+        a: '非常耗流量。1080P 视频大约每小时消耗 1.5GB—3GB，而 4K HDR 流媒体每小时可消耗 7GB—15GB。如果你每天晚上都要看 2 小时 4K 视频，一个月仅流媒体就可能用掉 400GB 以上，建议直接从 500GB 甚至 1TB 档位（例如极连云旗舰/尊享、光年梯专业/至尊、神行加速 666GB 等）起看，避免 100GB 小套餐一周就耗尽。',
+        tags: ['4K流媒体', '大流量套餐'],
+        link: { text: '查看流媒体月流量消耗账本', url: '/guides/streaming-unlock-netflix-youtube-tiktok/' },
+      },
+    ],
+  },
+  {
+    id: 'troubleshooting',
+    shortTitle: '故障排查',
+    title: '五、晚高峰卡顿与常见网络故障排查',
+    desc: '遇到连不上、延迟低速度慢、订阅拉取失败、手机断流时的标准定位顺序。',
+    items: [
+      {
+        q: '机场晚高峰（20:00—23:30）为什么特别容易卡顿或转圈？',
+        a: '晚高峰是一天中居民宽带集中上网的高峰期。如果服务商采用普通公网直连，国际出口主干网极易发生高丢包；即使是中转或专线，如果服务商超售严重、入口带宽打满，或者用户本地宽带运营商在晚间对跨网/UDP 实施 QoS 限速，同样会出现明显卡顿。遇到晚高峰卡顿时，先切换同机场不同地区/不同入口节点，再对比是否为全节点普遍下降。',
+        tags: ['晚高峰卡顿', '丢包', 'QoS'],
+        link: { text: '阅读 8 步网络故障与晚高峰排查手册', url: '/guides/network-troubleshooting-handbook/' },
+      },
+      {
+        q: '为什么节点测速延迟只有 30ms—50ms，但打开网页或看视频依然很慢？',
+        a: '客户端里显示的几十毫秒通常只是到国内入口机房的 TCP 握手延迟（TCPing），甚至只是单次小包往返时间，完全不代表跨境段和落地服务器的真实可用带宽。如果跨境段存在丢包、落地机房 CPU/带宽过载或触发了拥塞控制，就会出现“延迟数字很漂亮，但真实下载速度只有几百 KB”的反差。',
+        tags: ['延迟低速度慢', 'TCPing', '真实测速'],
+        link: { text: '深入解析延迟、丢包与吞吐量关系', url: '/guides/network-troubleshooting-handbook/' },
+      },
+      {
+        q: '客户端显示已连接，但所有网页都打不开怎么办？',
+        a: '建议按顺序排查 5 件事：① 检查电脑/手机的系统时间是否准确（误差超过 60—90 秒会导致 VMess/TLS 握手直接失败）；② 检查是否同时开了两个代理软件、加速器或公司 VPN 导致端口冲突；③ 切换规则模式或更换一个其他地区节点测试；④ 清理浏览器代理插件（如 SwitchyOmega）冲突；⑤ 查看客户端日志（Logs）确认是 DNS 解析超时还是目标节点已下线。',
+        tags: ['已连接无法上网', '系统时间', '端口冲突'],
+        link: { text: '查看已连接无法上网完整排错树', url: '/guides/network-troubleshooting-handbook/' },
+      },
+      {
+        q: '机场订阅更新失败、提示超时或拉取不到节点怎么办？',
+        a: '首先确认你的套餐是否到期或流量已耗尽；其次排查服务商的订阅域名是否在当前本地网络下无法直连——可以尝试在手机切 4G/5G 流量更新，或先开启一个可用的备用节点通过代理拉取订阅，或登录服务商最新官网面板重置并复制新的订阅地址。',
+        tags: ['订阅更新失败', '拉取超时'],
+        link: { text: '查看订阅失效 5 大场景修复方法', url: '/guides/network-troubleshooting-handbook/' },
+      },
+      {
+        q: '安卓手机或 iPhone 锁屏几分钟后代理就自动断开怎么办？',
+        a: '安卓端（尤其是小米 HyperOS、OPPO ColorOS、vivo OriginOS、华为鸿蒙）主要是系统省电策略把后台代理进程杀了，需在系统设置里将客户端设为“无限制电池优化 + 允许自启动 + 多任务后台锁定”；iOS 端主要是网络扩展内存上限（约 50MB）被超大规则集撑爆触发系统重启（OOM），精简冗余广告拦截规则集即可显著改善。',
+        tags: ['手机断流', '后台保活', 'iOS OOM'],
+        link: { text: '查看安卓后台保活四步铁律', url: '/guides/android-clients-v2rayng-clash-flclash/' },
+      },
+    ],
+  },
+  {
+    id: 'safety-policy',
+    shortTitle: '安全与榜单说明',
+    title: '六、隐私安全、风险防范与 TIMULU 榜单说明',
+    desc: '保护订阅安全、降低选错风险，并了解 TIMULU 的数据诚实原则。',
+    items: [
+      {
+        q: '我的机场订阅链接泄露了怎么办？平时有哪些安全红线？',
+        a: '订阅链接等价于你账号的流量凭证，任何拿到链接的人都能直接消耗你的流量并触发多 IP 风控。如果怀疑泄露，应立刻登录服务商后台点击「重置订阅链接」，并在自己所有客户端里替换为新链接。平时不要在公开群聊、截图或第三方来历不明的测速/转换网站暴露完整订阅 URL。',
+        tags: ['订阅安全', '重置订阅'],
+        link: { text: '阅读代理订阅安全与防泄露说明', url: '/guides/network-basics-and-vpn-difference/' },
+      },
+      {
+        q: '普通消费者怎么降低遇到高风险机场的概率？',
+        a: '记住三条最朴素的消费纪律：① 首次接触任何品牌都只选月付最低档，绝不直接大额包年；② 警惕过度夸大宣传（如“全网唯一真家宽”“永不限速永不跑路”“一块钱买 1TB 专线”）；③ 如果日常工作高度依赖跨境网络，建议采用“主力 IEPL 专线 + 低频不限时或轻量备用”的双持策略，避免单一通道故障影响进度。',
+        tags: ['避坑指南', '主备双持'],
+        link: { text: '阅读 15 分钟机场尽调清单', url: '/guides/stable-airport-guide/' },
+      },
+      {
+        q: '为什么 TIMULU 的评测不写“实测延迟 28ms”“客服 3 分钟响应”“99.99% 在线率”？',
+        a: '因为没有真实长期自动化监测记录就写具体毫秒数和百分比，本质上是在编造数据欺骗读者。TIMULU 明确将资料划分为「用户提供」「品牌公开资料」「历史资料」「独立测试」「待核实」五类标签，榜单顺序也明确披露为站长基于资料与消费体验综合整理的年度编辑推荐意见，帮助你在信息透明的前提下自己做理性判断。',
+        tags: ['数据真实性', '编辑立场'],
+        link: { text: '了解 TIMULU 六维评价框架', url: '/about/' },
+      },
+    ],
+  },
+];
+
+const allFaqs = faqGroups.flatMap((g) => g.items);
+const totalFaqCount = allFaqs.length;
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  mainEntity: allFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<BaseLayout
+  title={`机场常见问题 FAQ 百科（全 ${totalFaqCount} 问）｜流量倍率、优惠码、线路、AI与故障排查 - TIMULU`}
+  description={`TIMULU 全面解答 ${totalFaqCount} 个机场选购与使用高频问题：流量倍率、不限时流量、8折优惠码与年付小包排除规则、IEPL/BGP线路、原生住宅IP、Clash/小火箭/v2rayN配置、ChatGPT/Claude风控及晚高峰排错。`}
+  canonicalPath="/faq/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '常见问题 FAQ', url: '/faq/' },
+  ]}
+  jsonLdExtra={[faqJsonLd]}
+>
+  <section class="faq-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">常见问题 FAQ</span>
+      </nav>
+      <div class="faq-hero-top">
+        <div>
+          <span class="eyebrow">CONSUMER FAQ ENCYCLOPEDIA · {totalFaqCount} 个高频实战问答</span>
+          <h1>机场选购、优惠码、客户端与网络排错 FAQ 百科</h1>
+          <p class="faq-lead">
+            覆盖从第一次买套餐、算 8 折优惠码、辨别 IEPL 与住宅 IP，到 Clash/小火箭配置、ChatGPT/Claude 报错和晚高峰卡顿排查的 {totalFaqCount} 个核心问题，每条问答均提供对应万字长文与工具直达入口。
+          </p>
+        </div>
+        <div class="faq-search-box card">
+          <label for="faq-filter-input" class="faq-search-label">快速筛选本页问题</label>
+          <input
+            type="search"
+            id="faq-filter-input"
+            placeholder="输入关键词：如 优惠码、年付小包、IEPL、小火箭、ChatGPT、晚高峰..."
+          />
+          <div class="faq-count-hint mono" id="faq-match-count">
+            当前显示全部 {totalFaqCount} 条问答
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-cat-nav" role="navigation" aria-label="FAQ 分类快捷跳转">
+        <button type="button" class="cat-pill active" data-cat="all">全部 ({totalFaqCount})</button>
+        {faqGroups.map((g) => (
+          <button type="button" class="cat-pill" data-cat={g.id}>
+            {g.shortTitle} ({g.items.length})
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container faq-groups">
+    {faqGroups.map((group) => (
+      <div class="faq-group" data-group-id={group.id} id={group.id}>
+        <div class="faq-group-head">
+          <h2>{group.title}</h2>
+          <p>{group.desc}</p>
+        </div>
+        <div class="faq-cards">
+          {group.items.map((item, idx) => (
+            <details
+              class="card faq-card"
+              open={idx < 2}
+              data-search-text={`${item.q} ${item.a} ${item.tags.join(' ')}`.toLowerCase()}
+            >
+              <summary class="faq-summary">
+                <div class="faq-q-wrap">
+                  <h3>{item.q}</h3>
+                  <div class="faq-tags">
+                    {item.tags.map((t) => (
+                      <span class="badge badge--muted">{t}</span>
+                    ))}
+                  </div>
+                </div>
+                <span class="faq-toggle-icon mono" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-answer-body">
+                <p>{item.a}</p>
+                {item.link && (
+                  <a href={item.link.url} class="faq-deep-link">{item.link.text} →</a>
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    ))}
+
+    <div id="faq-empty-state" class="card notice" style="display:none;text-align:center;padding:32px;">
+      没有在当前 FAQ 列表匹配到相关关键词，你可以尝试使用 <a href="/search/" style="font-weight:700;color:var(--emerald);">全站 Pagefind 检索</a> 查找更多长文内容。
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const input = document.getElementById('faq-filter-input');
+      const countEl = document.getElementById('faq-match-count');
+      const emptyEl = document.getElementById('faq-empty-state');
+      const pills = document.querySelectorAll('.cat-pill');
+      const groups = document.querySelectorAll('.faq-group');
+      let activeCat = 'all';
+
+      function applyFilter() {
+        const q = (input ? input.value : '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        groups.forEach((group) => {
+          const gid = group.getAttribute('data-group-id');
+          const catMatch = activeCat === 'all' || activeCat === gid;
+          const cards = group.querySelectorAll('.faq-card');
+          let groupVisible = 0;
+
+          cards.forEach((card) => {
+            const hay = card.getAttribute('data-search-text') || '';
+            const match = catMatch && (!q || hay.includes(q));
+            card.style.display = match ? '' : 'none';
+            if (match) {
+              groupVisible++;
+              visibleCount++;
+              if (q) card.setAttribute('open', '');
+            }
+          });
+
+          group.style.display = groupVisible > 0 ? '' : 'none';
+        });
+
+        if (countEl) {
+          countEl.textContent = q || activeCat !== 'all'
+            ? `筛选命中 ${visibleCount} 条问答`
+            : `当前显示全部 ${visibleCount} 条问答`;
+        }
+        if (emptyEl) {
+          emptyEl.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+      }
+
+      if (input) {
+        input.addEventListener('input', applyFilter);
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          pills.forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          activeCat = pill.getAttribute('data-cat') || 'all';
+          applyFilter();
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .faq-hero {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 0 28px;
+  }
+
+  .faq-hero-top {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 24px;
+    align-items: end;
+  }
+
+  .faq-hero h1 {
+    margin: 10px 0 10px;
+    font-size: clamp(1.65rem, 3vw, 2.3rem);
+    color: var(--navy);
+    line-height: 1.3;
+  }
+
+  .faq-lead {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+
+  .faq-search-box {
+    padding: 16px 18px;
+    background: var(--bg-main);
+  }
+
+  .faq-search-label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  #faq-filter-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-white);
+    font-size: 0.9rem;
+    color: var(--text-main);
+  }
+
+  #faq-filter-input:focus {
+    outline: 2px solid var(--emerald);
+    border-color: var(--emerald);
+  }
+
+  .faq-count-hint {
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  .faq-cat-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+
+  .cat-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-main);
+    color: var(--navy);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .cat-pill.active,
+  .cat-pill:hover {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: var(--navy);
+  }
+
+  .faq-groups {
+    padding-top: 32px;
+    display: grid;
+    gap: 36px;
+  }
+
+  .faq-group-head {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+
+  .faq-group-head h2 {
+    margin: 0 0 4px;
+    font-size: 1.32rem;
+    color: var(--navy);
+  }
+
+  .faq-group-head p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  .faq-cards {
+    display: grid;
+    gap: 12px;
+  }
+
+  .faq-card {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .faq-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 22px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-q-wrap h3 {
+    margin: 0 0 8px;
+    font-size: 1.04rem;
+    color: var(--navy);
+    line-height: 1.45;
+  }
+
+  .faq-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .faq-toggle-icon {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    color: var(--navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+  }
+
+  .faq-card[open] .faq-toggle-icon {
+    transform: rotate(45deg);
+    background: var(--emerald-soft);
+    color: var(--emerald);
+  }
+
+  .faq-answer-body {
+    padding: 0 22px 20px;
+    border-top: 1px dashed var(--border);
+    padding-top: 14px;
+    background: #fcfdfc;
+  }
+
+  .faq-answer-body p {
+    margin: 0 0 12px;
+    font-size: 0.93rem;
+    color: var(--text-main);
+    line-height: 1.8;
+  }
+
+  .faq-deep-link {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--emerald);
+  }
+
+  @media (max-width: 900px) {
+    .faq-hero-top {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .faq-summary {
+      padding: 15px 16px;
+    }
+    .faq-answer-body {
+      padding: 12px 16px 16px;
+    }
+  }
+</style>

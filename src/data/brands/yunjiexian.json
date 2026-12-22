@@ -1,0 +1,124 @@
+{
+  "slug": "yunjiexian",
+  "name": "云界线",
+  "englishName": "YunJieXian",
+  "rank": 7,
+  "status": "active",
+  "tagline": "100GB 至 520GB 阶梯月付与 ¥96 年付特惠小包组合",
+  "lineType": "待核实（存在直连/中转等形式，待进一步确认）",
+  "lineSourceTag": "待核实",
+  "isIEPL": false,
+  "affiliateUrl": "https://itxh888.yunjiexianaff.com/#/?code=jKaa9tWy",
+  "couponCode": "yjx888",
+  "discountRate": 0.8,
+  "discountLabel": "8折优惠",
+  "annualStackable": true,
+  "verifiedAt": "2026-12-22",
+  "badges": ["编辑推荐第7名", "520GB旗舰包", "¥96年付小包"],
+  "suitableFor": [
+    "每月流量需求在 100GB—300GB 的常规工作学习用户",
+    "预算在 ¥96/年 左右寻找轻度年付备用的用户"
+  ],
+  "cautions": [
+    "线路类型尚未取得确切核实，暂不归入 IEPL 专线阵营",
+    "年付特惠（¥96/年）属于年付小包，不参与优惠码折上折活动"
+  ],
+  "rankingReason": "排在编辑推荐榜第 7 位。云界线的套餐阶梯平滑，从 100GB 到 520GB 覆盖主流月度用量，折后 ¥15.90/月起，并配有 ¥96 年付特惠小包；目前主要缺少更透明的线路构成与独立长期测速记录。",
+  "dimensions": [
+    {
+      "key": "line",
+      "label": "线路质量与类型",
+      "statusTag": "待核实",
+      "summary": "具体直连/中转线路配置待进一步核实。"
+    },
+    {
+      "key": "stability",
+      "label": "网络稳定性",
+      "statusTag": "待核实",
+      "summary": "暂无独立稳定性监测记录。"
+    },
+    {
+      "key": "speed",
+      "label": "速度与使用表现",
+      "statusTag": "待核实",
+      "summary": "暂无独立实测速率数据。"
+    },
+    {
+      "key": "support",
+      "label": "客服响应与处理",
+      "statusTag": "待核实",
+      "summary": "工单处理速度与售后体验待收集更多样本。"
+    },
+    {
+      "key": "value",
+      "label": "套餐价格与流量价值",
+      "statusTag": "用户提供",
+      "summary": "进阶包 300GB 折后 ¥31.10/月、旗舰包 520GB 折后 ¥55.10/月，定位中规中矩；年付特惠 ¥96/年（不参与优惠码）。"
+    },
+    {
+      "key": "client",
+      "label": "客户端兼容与便利性",
+      "statusTag": "品牌公开资料",
+      "summary": "支持主流订阅格式，具体客户端教程以服务商后台为准。"
+    }
+  ],
+  "plans": [
+    {
+      "id": "yjx-value",
+      "name": "性价包",
+      "billingCycle": "monthly",
+      "originalPrice": 19.88,
+      "priceUnit": "/月",
+      "trafficGB": 100,
+      "trafficDisplay": "100GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "yjx-basic",
+      "name": "基础包",
+      "billingCycle": "monthly",
+      "originalPrice": 24.88,
+      "priceUnit": "/月",
+      "trafficGB": 150,
+      "trafficDisplay": "150GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "yjx-adv",
+      "name": "进阶包",
+      "billingCycle": "monthly",
+      "originalPrice": 38.88,
+      "priceUnit": "/月",
+      "trafficGB": 300,
+      "trafficDisplay": "300GB/月",
+      "couponEligible": true,
+      "featured": true,
+      "note": "中档主力参考，折后参考价 ¥31.10/月"
+    },
+    {
+      "id": "yjx-flagship",
+      "name": "旗舰包",
+      "billingCycle": "monthly",
+      "originalPrice": 68.88,
+      "priceUnit": "/月",
+      "trafficGB": 520,
+      "trafficDisplay": "520GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "yjx-annual",
+      "name": "年付特惠",
+      "billingCycle": "annual_small_pack",
+      "originalPrice": 96,
+      "priceUnit": "/年",
+      "trafficGB": 60,
+      "trafficDisplay": "每月60GB",
+      "monthlyReset": true,
+      "couponEligible": false,
+      "note": "年付小包不参与优惠码活动"
+    }
+  ],
+  "summary": "云界线在 TIMULU 编辑推荐榜中位列第 7 名。月付提供 100GB、150GB、300GB、520GB 四档，使用优惠码 yjx888 后参考价 ¥15.90/月起，另有 ¥96/年（每月 60GB）年付特惠小包，适合常规流量梯度的横向备选。",
+  "featuredPlanNote": "月付中档可看「进阶包（300GB，折后 ¥31.10/月）」，轻度年付为「年付特惠（¥96/年，不参与优惠码）」。",
+  "reviewSlug": "yunjiexian-review"
+}

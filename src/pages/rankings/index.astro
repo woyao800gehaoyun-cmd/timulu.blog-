@@ -1,0 +1,331 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getActiveBrands } from '@data/rankings';
+import {
+  getLowestMonthlyPlan,
+  getAnnualPlans,
+  getOnetimePlans,
+  formatCNY,
+  formatOriginalCNY,
+} from '@data/coupons';
+import {
+  EDITORIAL_RANKING_DISCLAIMER,
+  DATA_LIMITATION_NOTICE,
+} from '@data/links';
+import CouponCopyButton from '@components/CouponCopyButton.astro';
+import AffiliateButton from '@components/AffiliateButton.astro';
+
+const brands = getActiveBrands();
+
+const itemListJsonLd = {
+  '@type': 'ItemList',
+  name: '2026—2027 机场年度排行榜与梯子推荐顺序',
+  numberOfItems: brands.length,
+  itemListElement: brands.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: b.name,
+    url: `https://timulu.blog/airports/${b.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="2026—2027机场排行榜与梯子推荐排名｜11家服务商完整榜单 - TIMULU"
+  description="TIMULU 2026—2027年度机场排行榜，按消费者六维评价体系排序：光年梯第1、极连云第2、快狸第3，涵盖11家品牌IEPL专线、套餐价格、8折优惠码与年付小包排除规则。"
+  canonicalPath="/rankings/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '年度排行榜', url: '/rankings/' },
+  ]}
+  jsonLdExtra={[itemListJsonLd]}
+>
+  <section class="rank-header">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">年度排行榜</span>
+      </nav>
+      <div class="rank-header-row">
+        <div>
+          <span class="eyebrow eyebrow--navy">ANNUAL LEADERBOARD · 2026—2027</span>
+          <h1>2026—2027 机场推荐年度排行榜</h1>
+          <p class="rank-lead">
+            严格按编辑推荐顺序收录当前全部 {brands.length} 家在榜机场。支持按线路类型、年付套餐、不限时流量快速筛选，并同步查看 8 折参考价与消费者视角排位依据。
+          </p>
+        </div>
+        <div class="rank-filter-bar" role="group" aria-label="榜单筛选">
+          <button type="button" class="filter-chip active" data-filter="all">全部 ({brands.length})</button>
+          <button type="button" class="filter-chip" data-filter="iepl">IEPL 专线</button>
+          <button type="button" class="filter-chip" data-filter="annual">含年付方案</button>
+          <button type="button" class="filter-chip" data-filter="onetime">含不限时流量</button>
+        </div>
+      </div>
+      <div class="notice notice--amber" style="margin-top: 20px;">
+        <strong>重要声明：</strong>{EDITORIAL_RANKING_DISCLAIMER} {DATA_LIMITATION_NOTICE}
+      </div>
+    </div>
+  </section>
+
+  <section class="container rank-list-wrap">
+    {brands.map((brand) => {
+      const minMonth = getLowestMonthlyPlan(brand);
+      const annuals = getAnnualPlans(brand);
+      const onetimes = getOnetimePlans(brand);
+      return (
+        <article
+          class:list={['rank-card card', brand.rank <= 3 && 'rank-card--top']}
+          data-iepl={brand.isIEPL ? 'true' : 'false'}
+          data-annual={annuals.length > 0 ? 'true' : 'false'}
+          data-onetime={onetimes.length > 0 ? 'true' : 'false'}
+        >
+          <div class="rank-card-left">
+            <div class:list={['rank-num mono', brand.rank <= 3 && 'rank-num--top']}>
+              第 {brand.rank} 名
+            </div>
+            <span class:list={['badge', brand.isIEPL ? 'badge--iepl' : 'badge--muted']}>
+              {brand.isIEPL ? 'IEPL专线' : '线路待核实'}
+            </span>
+          </div>
+
+          <div class="rank-card-body">
+            <div class="rank-card-top">
+              <div>
+                <h2>
+                  <a href={`/airports/${brand.slug}/`}>{brand.name}</a>
+                  {brand.englishName && <small class="mono">{brand.englishName}</small>}
+                </h2>
+                <p class="rank-tagline">{brand.tagline}</p>
+              </div>
+              <div class="rank-price-box mono">
+                {minMonth && (
+                  <>
+                    <span class="old">{formatOriginalCNY(minMonth.originalPrice)}/月</span>
+                    <strong>{formatCNY(minMonth.discountedPrice)}/月起</strong>
+                    <small>{minMonth.trafficDisplay}</small>
+                  </>
+                )}
+              </div>
+            </div>
+
+            <p class="rank-reason">
+              <strong>排位依据：</strong>{brand.rankingReason}
+            </p>
+
+            <div class="rank-meta-strip">
+              <div>
+                <strong>重点套餐：</strong>{brand.featuredPlanNote}
+              </div>
+            </div>
+
+            <div class="rank-card-actions">
+              <CouponCopyButton code={brand.couponCode} />
+              <AffiliateButton brand={brand} />
+              <a href={`/airports/${brand.slug}/`} class="btn btn-outline btn-sm">查看品牌档案</a>
+              <a href={`/reviews/${brand.reviewSlug}/`} class="btn btn-outline btn-sm">阅读深度测评</a>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </section>
+
+  <script is:inline>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.rank-card');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          const mode = chip.getAttribute('data-filter');
+          cards.forEach((card) => {
+            if (mode === 'all') {
+              card.style.display = '';
+            } else {
+              card.style.display = card.getAttribute('data-' + mode) === 'true' ? '' : 'none';
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .rank-header {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 0 32px;
+  }
+
+  .rank-header h1 {
+    margin: 10px 0 10px;
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    color: var(--navy);
+  }
+
+  .rank-lead {
+    margin: 0;
+    color: var(--text-secondary);
+    max-width: 720px;
+  }
+
+  .rank-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+
+  .rank-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-chip {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-main);
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .filter-chip.active {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: var(--navy);
+  }
+
+  .rank-list-wrap {
+    padding-top: 32px;
+    display: grid;
+    gap: 18px;
+  }
+
+  .rank-card {
+    display: grid;
+    grid-template-columns: 136px 1fr;
+    gap: 22px;
+    padding: 22px 24px;
+  }
+
+  .rank-card--top {
+    border-left: 4px solid var(--emerald);
+  }
+
+  .rank-card-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    border-right: 1px solid var(--border);
+    padding-right: 16px;
+  }
+
+  .rank-num {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .rank-num--top {
+    color: var(--emerald);
+    font-size: 1.25rem;
+  }
+
+  .rank-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+
+  .rank-card-top h2 {
+    margin: 0 0 4px;
+    font-size: 1.35rem;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .rank-card-top h2 small {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .rank-tagline {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .rank-price-box {
+    text-align: right;
+  }
+
+  .rank-price-box .old {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-decoration: line-through;
+  }
+
+  .rank-price-box strong {
+    display: block;
+    font-size: 1.2rem;
+    color: var(--emerald);
+  }
+
+  .rank-price-box small {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  .rank-reason {
+    margin: 0 0 12px;
+    font-size: 0.92rem;
+    color: var(--text-main);
+    line-height: 1.7;
+  }
+
+  .rank-meta-strip {
+    background: var(--bg-soft);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+
+  .rank-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .rank-card {
+      grid-template-columns: 1fr;
+      padding: 18px;
+    }
+    .rank-card-left {
+      flex-direction: row;
+      align-items: center;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding-right: 0;
+      padding-bottom: 12px;
+    }
+    .rank-price-box {
+      text-align: left;
+    }
+  }
+</style>

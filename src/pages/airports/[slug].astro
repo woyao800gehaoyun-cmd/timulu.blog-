@@ -1,0 +1,355 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getActiveBrands, getNeighborBrands } from '@data/rankings';
+import {
+  EDITORIAL_RANKING_DISCLAIMER,
+  DATA_LIMITATION_NOTICE,
+} from '@data/links';
+import PlanPricingTable from '@components/PlanPricingTable.astro';
+import CouponCopyButton from '@components/CouponCopyButton.astro';
+import AffiliateButton from '@components/AffiliateButton.astro';
+import DataTagBadge from '@components/DataTagBadge.astro';
+import type { BrandRecord } from '@data/types';
+
+export function getStaticPaths() {
+  return getActiveBrands().map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandRecord;
+}
+
+const { brand } = Astro.props;
+const { prev, next } = getNeighborBrands(brand.rank);
+---
+
+<BaseLayout
+  title={`${brand.name}怎么样？2026—2027品牌档案、套餐价格与8折优惠码${brand.couponCode} - TIMULU`}
+  description={`${brand.name}在TIMULU 2026—2027机场推荐榜位列第${brand.rank}名。查看${brand.name}线路资料（${brand.lineType}）、全部套餐折扣前后价格、优惠码${brand.couponCode}使用规则与六维评价档案。`}
+  canonicalPath={`/airports/${brand.slug}/`}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '品牌数据库', url: '/airports/' },
+    { name: brand.name, url: `/airports/${brand.slug}/` },
+  ]}
+>
+  <div class="container dossier-page">
+    <nav class="breadcrumbs" aria-label="面包屑">
+      <a href="/">首页</a><span>/</span>
+      <a href="/airports/">品牌数据库</a><span>/</span>
+      <span aria-current="page">{brand.name}</span>
+    </nav>
+
+    <div class="dossier-layout">
+      <!-- Left Sticky Identity Dossier -->
+      <aside class="dossier-sidebar">
+        <div class="card identity-card">
+          <div class="id-top">
+            <span class="mono id-rank">年度编辑推荐 · 第 {brand.rank} 名</span>
+            <DataTagBadge tag={brand.lineSourceTag} />
+          </div>
+          <h1>{brand.name}</h1>
+          {brand.englishName && <div class="id-en mono">{brand.englishName}</div>}
+          <p class="id-tagline">{brand.tagline}</p>
+
+          <div class="id-kv-list">
+            <div>
+              <span>线路资料</span>
+              <strong>{brand.lineType}</strong>
+            </div>
+            <div>
+              <span>专属优惠码</span>
+              <strong class="mono">{brand.couponCode}</strong>
+            </div>
+            <div>
+              <span>折扣力度</span>
+              <strong>{brand.discountLabel}</strong>
+            </div>
+            <div>
+              <span>核实日期</span>
+              <strong class="mono">{brand.verifiedAt}</strong>
+            </div>
+          </div>
+
+          <div class="id-cta-stack">
+            <CouponCopyButton code={brand.couponCode} />
+            <AffiliateButton brand={brand} />
+            <a href={`/reviews/${brand.reviewSlug}/`} class="btn btn-primary">
+              阅读 {brand.name} 深度测评长文
+            </a>
+            <a href="/compare/" class="btn btn-outline">与其他品牌横向对比</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Main Dossier Content -->
+      <div class="dossier-main">
+        <section class="card dossier-block">
+          <h2>品牌概览与排名依据</h2>
+          <p>{brand.summary}</p>
+          <div class="notice notice--emerald" style="margin-top: 12px;">
+            <strong>为何排在第 {brand.rank} 名：</strong>{brand.rankingReason}
+          </div>
+          <div class="notice" style="margin-top: 12px;">
+            {EDITORIAL_RANKING_DISCLAIMER} {DATA_LIMITATION_NOTICE}
+          </div>
+        </section>
+
+        <PlanPricingTable brand={brand} />
+
+        <section class="card dossier-block">
+          <h2>六大消费者评价维度档案</h2>
+          <div class="dim-grid">
+            {brand.dimensions.map((dim) => (
+              <div class="dim-card">
+                <div class="dim-head">
+                  <h3>{dim.label}</h3>
+                  <DataTagBadge tag={dim.statusTag} />
+                </div>
+                <p>{dim.summary}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="fit-grid">
+          <div class="card dossier-block">
+            <h2>适合人群</h2>
+            <ul class="clean-list">
+              {brand.suitableFor.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="card dossier-block">
+            <h2>需要注意的事项</h2>
+            <ul class="clean-list warn-list">
+              {brand.cautions.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <nav class="neighbor-nav" aria-label="相邻排名品牌">
+          {prev ? (
+            <a href={`/airports/${prev.slug}/`} class="card neighbor-link">
+              <small>← 上一位（第 {prev.rank} 名）</small>
+              <strong>{prev.name} 品牌档案</strong>
+            </a>
+          ) : <div />}
+          {next ? (
+            <a href={`/airports/${next.slug}/`} class="card neighbor-link neighbor-link--right">
+              <small>下一位（第 {next.rank} 名） →</small>
+              <strong>{next.name} 品牌档案</strong>
+            </a>
+          ) : <div />}
+        </nav>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .dossier-page {
+    padding-top: 28px;
+  }
+
+  .dossier-layout {
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .dossier-sidebar {
+    position: sticky;
+    top: 84px;
+    align-self: start;
+  }
+
+  .identity-card {
+    padding: 22px;
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+  }
+
+  .id-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .id-rank {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--emerald);
+  }
+
+  .identity-card h1 {
+    margin: 0;
+    font-size: 1.85rem;
+    color: var(--navy);
+  }
+
+  .id-en {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+  }
+
+  .id-tagline {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0 0 16px;
+    line-height: 1.6;
+  }
+
+  .id-kv-list {
+    display: grid;
+    gap: 10px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+    font-size: 0.86rem;
+  }
+
+  .id-kv-list > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .id-kv-list span {
+    color: var(--text-secondary);
+    flex-shrink: 0;
+  }
+
+  .id-kv-list strong {
+    text-align: right;
+    color: var(--navy);
+  }
+
+  .id-cta-stack {
+    display: grid;
+    gap: 10px;
+  }
+
+  .dossier-block {
+    padding: 24px;
+    margin-bottom: 22px;
+  }
+
+  .dossier-block h2 {
+    margin: 0 0 14px;
+    font-size: 1.28rem;
+    color: var(--navy);
+  }
+
+  .dim-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .dim-card {
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+  }
+
+  .dim-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .dim-head h3 {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--navy);
+  }
+
+  .dim-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .fit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .clean-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.9rem;
+    line-height: 1.75;
+  }
+
+  .clean-list li {
+    margin-bottom: 6px;
+  }
+
+  .warn-list li {
+    color: #5c3c0d;
+  }
+
+  .neighbor-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .neighbor-link {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .neighbor-link--right {
+    text-align: right;
+  }
+
+  .neighbor-link small {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 980px) {
+    .dossier-layout {
+      grid-template-columns: 1fr;
+    }
+    .dossier-sidebar {
+      position: static;
+    }
+    .identity-card {
+      max-height: none;
+      overflow-y: visible;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .dim-grid,
+    .fit-grid,
+    .neighbor-nav {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

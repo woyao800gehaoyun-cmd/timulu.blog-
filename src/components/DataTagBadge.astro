@@ -1,0 +1,53 @@
+---
+import type { DataSourceTag } from '@data/types';
+
+interface Props {
+  tag: DataSourceTag;
+}
+
+const { tag } = Astro.props;
+const styleClass =
+  tag === '用户提供'
+    ? 'tag-user'
+    : tag === '独立测试'
+    ? 'tag-test'
+    : tag === '品牌公开资料'
+    ? 'tag-public'
+    : tag === '历史资料'
+    ? 'tag-history'
+    : 'tag-pending';
+---
+
+<span class:list={['source-tag', styleClass]}>资料来源：{tag}</span>
+
+<style>
+  .source-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .tag-user {
+    background: var(--emerald-soft);
+    color: #1c6654;
+  }
+  .tag-test {
+    background: #dff0ff;
+    color: #164f8a;
+  }
+  .tag-public {
+    background: var(--bg-soft);
+    color: var(--navy);
+  }
+  .tag-history {
+    background: #eceef1;
+    color: #4b5563;
+  }
+  .tag-pending {
+    background: var(--amber-soft);
+    color: #825410;
+  }
+</style>

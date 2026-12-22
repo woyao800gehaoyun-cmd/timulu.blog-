@@ -1,0 +1,136 @@
+{
+  "slug": "guangnianti",
+  "name": "光年梯",
+  "englishName": "GuangNianTi",
+  "rank": 1,
+  "status": "active",
+  "tagline": "IEPL 专线定位，月付、年付小包与不限时套餐结构完整",
+  "lineType": "IEPL专线",
+  "lineSourceTag": "用户提供",
+  "isIEPL": true,
+  "affiliateUrl": "https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu",
+  "couponCode": "GNT80",
+  "discountRate": 0.8,
+  "discountLabel": "8折优惠",
+  "annualStackable": true,
+  "verifiedAt": "2026-12-22",
+  "badges": ["编辑推荐第1名", "IEPL专线", "不限时流量", "年付小包"],
+  "suitableFor": [
+    "看重 IEPL 专线架构与长期稳定使用预期的用户",
+    "希望同时拥有月付、轻度年付小包或不限时流量选择的消费者",
+    "日常办公、查资料、跨境学习与多场景弹性用流量的用户"
+  ],
+  "cautions": [
+    "限时年付小包（¥89/年）已享专项优惠，不参与优惠码折上折活动",
+    "目前尚未公布本站独立长周期测速与客服响应分钟级记录，建议结合自身网络先按月或轻量套餐验证"
+  ],
+  "rankingReason": "在本站年度编辑推荐序列中排在第 1 位，核心考量在于其明确的 IEPL 专线资料、覆盖月付/年付小包/不限时三种周期的完整套餐梯度，以及对轻度与中重度消费者都友好的长期使用结构。",
+  "dimensions": [
+    {
+      "key": "line",
+      "label": "线路质量与类型",
+      "statusTag": "用户提供",
+      "summary": "已知线路资料为 IEPL 专线，在跨境传输架构上属于高规格专线类型；具体节点运营商与地区分布待进一步核实。"
+    },
+    {
+      "key": "stability",
+      "label": "网络稳定性",
+      "statusTag": "待核实",
+      "summary": "基于 IEPL 专线架构具备良好稳定性预期，但实际表现仍受本地地区、宽带运营商与晚高峰负载影响，暂无独立在线率监测数据。"
+    },
+    {
+      "key": "speed",
+      "label": "速度与使用表现",
+      "statusTag": "待核实",
+      "summary": "专线架构通常有利于降低跨网抖动，具体吞吐速率与晚高峰实测数据待独立测试补充。"
+    },
+    {
+      "key": "support",
+      "label": "客服响应与处理",
+      "statusTag": "待核实",
+      "summary": "长期使用体验高度依赖工单与售后处理效率，本站未编造响应时长，建议购前查看服务商工单渠道与公告更新频率。"
+    },
+    {
+      "key": "value",
+      "label": "套餐价格与流量价值",
+      "statusTag": "用户提供",
+      "summary": "月付 ¥18 起（120GB），叠加 8 折码后参考价 ¥14.40/月；另有 ¥89 年付小包与 ¥89/200GB 不限时套餐（折后 ¥71.20），兼顾高频与低频用户。"
+    },
+    {
+      "key": "client",
+      "label": "客户端兼容与便利性",
+      "statusTag": "品牌公开资料",
+      "summary": "面向常规多平台订阅使用场景（Clash 系列、Shadowrocket、v2rayN 等通用客户端），具体专属客户端支持以服务商后台说明为准。"
+    }
+  ],
+  "plans": [
+    {
+      "id": "gnt-basic",
+      "name": "基础套餐",
+      "billingCycle": "monthly",
+      "originalPrice": 18,
+      "priceUnit": "/月",
+      "trafficGB": 120,
+      "trafficDisplay": "120GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "gnt-plus",
+      "name": "晋级版",
+      "billingCycle": "monthly",
+      "originalPrice": 34,
+      "priceUnit": "/月",
+      "trafficGB": 220,
+      "trafficDisplay": "220GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "gnt-pro",
+      "name": "专业版",
+      "billingCycle": "monthly",
+      "originalPrice": 68,
+      "priceUnit": "/月",
+      "trafficGB": 450,
+      "trafficDisplay": "450GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "gnt-ultra",
+      "name": "至尊版",
+      "billingCycle": "monthly",
+      "originalPrice": 130,
+      "priceUnit": "/月",
+      "trafficGB": 1000,
+      "trafficDisplay": "1TB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "gnt-annual-small",
+      "name": "限时年付小包",
+      "billingCycle": "annual_small_pack",
+      "originalPrice": 89,
+      "priceUnit": "/年",
+      "trafficGB": 50,
+      "trafficDisplay": "每月50GB",
+      "monthlyReset": true,
+      "couponEligible": false,
+      "featured": true,
+      "note": "重点推荐：适合轻度长期用户，折合每月约¥7.42"
+    },
+    {
+      "id": "gnt-onetime",
+      "name": "不限时套餐",
+      "billingCycle": "onetime",
+      "originalPrice": 89,
+      "priceUnit": "",
+      "trafficGB": 200,
+      "trafficDisplay": "200GB，用完为止",
+      "couponEligible": true,
+      "featured": true,
+      "note": "重点推荐：适合备用线路或低频流量用户，按普通套餐规则享受8折"
+    }
+  ],
+  "summary": "光年梯在 TIMULU 2026—2027 年度编辑推荐榜中位列第 1 名。其核心特征是明确的 IEPL 专线资料与非常立体的套餐结构：既提供 ¥18—¥130/月 的四档常规月付，也提供 ¥89/年（每月 50GB）的限时年付小包以及 ¥89/200GB 的不限时流量包，能够覆盖主力、备用与轻量长期等不同消费场景。",
+  "featuredPlanNote": "重点关注「限时年付小包（¥89/年，不参与优惠码）」与「不限时套餐（¥89/200GB，用码 GNT80 参考价 ¥71.20）」。",
+  "reviewSlug": "guangnianti-review"
+}

@@ -1,0 +1,34 @@
+---
+import type { BrandRecord } from '@data/types';
+import { getAffiliateLinkProps } from '@data/links';
+
+interface Props {
+  brand: BrandRecord;
+  label?: string;
+  variant?: 'primary' | 'emerald' | 'outline';
+  size?: 'md' | 'sm';
+}
+
+const {
+  brand,
+  label = `前往注册 ${brand.name}`,
+  variant = 'emerald',
+  size = 'md',
+} = Astro.props;
+
+const linkProps = getAffiliateLinkProps(brand);
+---
+
+<a
+  {...linkProps}
+  class:list={[
+    'btn',
+    variant === 'primary' && 'btn-primary',
+    variant === 'emerald' && 'btn-emerald',
+    variant === 'outline' && 'btn-outline',
+    size === 'sm' && 'btn-sm',
+  ]}
+>
+  <span>{label}</span>
+  <span aria-hidden="true">↗</span>
+</a>

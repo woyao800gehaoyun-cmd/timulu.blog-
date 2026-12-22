@@ -1,0 +1,191 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getActiveBrands } from '@data/rankings';
+import { getLowestMonthlyPlan, formatCNY } from '@data/coupons';
+import CouponCopyButton from '@components/CouponCopyButton.astro';
+
+const brands = getActiveBrands();
+---
+
+<BaseLayout
+  title="机场品牌数据库与机场导航大全｜11家服务商结构化档案 - TIMULU"
+  description="TIMULU 机场品牌数据库动态收录全部11家在榜机场档案，统一字段展示排名、IEPL专线状态、套餐数量、8折优惠码、核实日期与独立评测入口，支持无限扩展。"
+  canonicalPath="/airports/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '品牌数据库', url: '/airports/' },
+  ]}
+>
+  <section class="db-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">品牌数据库</span>
+      </nav>
+      <span class="eyebrow">BRAND REGISTRY · DYNAMIC DATABASE</span>
+      <h1>机场品牌数据库（当前收录 {brands.length} 家）</h1>
+      <p class="db-sub">
+        所有页面均从统一品牌数据源动态读取，支持持续新增、更新与归档。点击任意品牌进入完整结构化档案，查看六维审计、套餐折后价与专属优惠码。
+      </p>
+    </div>
+  </section>
+
+  <section class="container db-grid-wrap">
+    <div class="db-grid">
+      {brands.map((brand) => {
+        const minMonth = getLowestMonthlyPlan(brand);
+        return (
+          <article class="db-card card">
+            <div class="db-card-head">
+              <span class="mono db-rank">RANK #{brand.rank}</span>
+              <span class:list={['badge', brand.isIEPL ? 'badge--iepl' : 'badge--muted']}>
+                {brand.isIEPL ? 'IEPL专线' : '待核实(直连/中转)'}
+              </span>
+            </div>
+            <h2>
+              <a href={`/airports/${brand.slug}/`}>{brand.name}</a>
+            </h2>
+            <p class="db-summary">{brand.tagline}</p>
+
+            <dl class="db-specs">
+              <div>
+                <dt>录入套餐数</dt>
+                <dd class="mono">{brand.plans.length} 档</dd>
+              </div>
+              <div>
+                <dt>月付8折起</dt>
+                <dd class="mono">
+                  {minMonth ? `${formatCNY(minMonth.discountedPrice)}/月` : '-'}
+                </dd>
+              </div>
+              <div>
+                <dt>核实日期</dt>
+                <dd class="mono">{brand.verifiedAt}</dd>
+              </div>
+            </dl>
+
+            <div class="db-card-foot">
+              <CouponCopyButton code={brand.couponCode} label="复制码" compact />
+              <div class="db-links">
+                <a href={`/airports/${brand.slug}/`}>档案 →</a>
+                <a href={`/reviews/${brand.reviewSlug}/`}>测评 →</a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .db-hero {
+    background: var(--navy);
+    color: #ffffff;
+    padding: 40px 0 36px;
+  }
+  .db-hero .breadcrumbs,
+  .db-hero .breadcrumbs a {
+    color: #b7c8d3;
+  }
+  .db-hero .breadcrumbs span[aria-current='page'] {
+    color: #ffffff;
+  }
+  .db-hero h1 {
+    margin: 12px 0 10px;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    color: #ffffff;
+  }
+  .db-sub {
+    margin: 0;
+    color: #c8d7e1;
+    max-width: 720px;
+  }
+
+  .db-grid-wrap {
+    padding-top: 32px;
+  }
+
+  .db-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .db-card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .db-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .db-rank {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--emerald);
+  }
+
+  .db-card h2 {
+    margin: 0;
+    font-size: 1.32rem;
+  }
+
+  .db-summary {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .db-specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 12px;
+    background: var(--bg-soft);
+    border-radius: var(--radius-sm);
+  }
+
+  .db-specs dt {
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+  }
+
+  .db-specs dd {
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .db-card-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .db-links {
+    display: flex;
+    gap: 14px;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 768px) {
+    .db-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

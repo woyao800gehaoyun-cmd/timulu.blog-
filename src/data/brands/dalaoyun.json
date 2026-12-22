@@ -1,0 +1,124 @@
+{
+  "slug": "dalaoyun",
+  "name": "大佬云",
+  "englishName": "DaLaoYun",
+  "rank": 10,
+  "status": "active",
+  "tagline": "100GB 至 600GB 四档云系月付与 ¥96 限时福利年付小包",
+  "lineType": "待核实（存在直连/中转等形式，待进一步确认）",
+  "lineSourceTag": "待核实",
+  "isIEPL": false,
+  "affiliateUrl": "https://horizon.dalaoyunaff.com/#/?code=KNc2nhx0",
+  "couponCode": "dly88",
+  "discountRate": 0.8,
+  "discountLabel": "8折优惠",
+  "annualStackable": true,
+  "verifiedAt": "2026-12-22",
+  "badges": ["编辑推荐第10名", "600GB高级版", "¥96年付小包"],
+  "suitableFor": [
+    "需要 100GB—600GB 常规月度流量的多场景备选用户",
+    "希望以 ¥96/年 预算配置轻度备用线路的用户"
+  ],
+  "cautions": [
+    "中高级月付档（300GB/600GB）定价略高于部分同梯队品牌",
+    "限时福利小包（¥96/年）属于年付小包，不参与优惠码活动；具体线路类型待核实"
+  ],
+  "rankingReason": "排在编辑推荐榜第 10 位。大佬云提供 100GB 到 600GB 的标准四档月付与 ¥96 年付小包，结构完整，但在价格优势与线路透明度上相比前列品牌不够突出，适合作为横向对比与备用参考。",
+  "dimensions": [
+    {
+      "key": "line",
+      "label": "线路质量与类型",
+      "statusTag": "待核实",
+      "summary": "具体直连或中转线路类型尚未核实。"
+    },
+    {
+      "key": "stability",
+      "label": "网络稳定性",
+      "statusTag": "待核实",
+      "summary": "暂无独立稳定性与晚高峰监测记录。"
+    },
+    {
+      "key": "speed",
+      "label": "速度与使用表现",
+      "statusTag": "待核实",
+      "summary": "暂无独立实测速率数据。"
+    },
+    {
+      "key": "support",
+      "label": "客服响应与处理",
+      "statusTag": "待核实",
+      "summary": "客服响应效率待进一步观察。"
+    },
+    {
+      "key": "value",
+      "label": "套餐价格与流量价值",
+      "statusTag": "用户提供",
+      "summary": "福利版 100GB 折后 ¥15.99/月，御云高级版 600GB 折后 ¥58.40/月，限时福利小包 ¥96/年（不参与折扣）。"
+    },
+    {
+      "key": "client",
+      "label": "客户端兼容与便利性",
+      "statusTag": "品牌公开资料",
+      "summary": "适用于常规多端订阅客户端。"
+    }
+  ],
+  "plans": [
+    {
+      "id": "dly-welfare",
+      "name": "财云·福利版",
+      "billingCycle": "monthly",
+      "originalPrice": 19.99,
+      "priceUnit": "/月",
+      "trafficGB": 100,
+      "trafficDisplay": "100GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "dly-adv",
+      "name": "初云·进阶版",
+      "billingCycle": "monthly",
+      "originalPrice": 25,
+      "priceUnit": "/月",
+      "trafficGB": 150,
+      "trafficDisplay": "150GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "dly-basic",
+      "name": "凌云·基础版",
+      "billingCycle": "monthly",
+      "originalPrice": 43,
+      "priceUnit": "/月",
+      "trafficGB": 300,
+      "trafficDisplay": "300GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "dly-high",
+      "name": "御云·高级版",
+      "billingCycle": "monthly",
+      "originalPrice": 73,
+      "priceUnit": "/月",
+      "trafficGB": 600,
+      "trafficDisplay": "600GB/月",
+      "couponEligible": true,
+      "featured": true,
+      "note": "大流量月付参考，折后参考价 ¥58.40/月"
+    },
+    {
+      "id": "dly-annual",
+      "name": "限时福利小包",
+      "billingCycle": "annual_small_pack",
+      "originalPrice": 96,
+      "priceUnit": "/年",
+      "trafficGB": 60,
+      "trafficDisplay": "每月60GB",
+      "monthlyReset": true,
+      "couponEligible": false,
+      "note": "年付小包不参与优惠码活动"
+    }
+  ],
+  "summary": "大佬云位列 TIMULU 年度编辑推荐榜第 10 名。月付覆盖 100GB 至 600GB 四档，使用优惠码 dly88 后参考价 ¥15.99—¥58.40/月，同时提供 ¥96/年（每月 60GB）限时福利小包。",
+  "featuredPlanNote": "月付大流量可参考「御云·高级版（600GB，折后 ¥58.40/月）」，轻度年付为「限时福利小包（¥96/年，不参与优惠码）」。",
+  "reviewSlug": "dalaoyun-review"
+}

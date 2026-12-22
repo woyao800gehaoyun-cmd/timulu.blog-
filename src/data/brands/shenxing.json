@@ -1,0 +1,124 @@
+{
+  "slug": "shenxing",
+  "name": "神行加速",
+  "englishName": "ShenXing",
+  "rank": 6,
+  "status": "active",
+  "tagline": "¥19.88 起步，尊享包提供 666GB 大流量与 ¥96 年付特惠版",
+  "lineType": "待核实（存在直连/中转等形式，待进一步确认）",
+  "lineSourceTag": "待核实",
+  "isIEPL": false,
+  "affiliateUrl": "https://horizon.shenxingaff.com/#/?code=NoIi63DT",
+  "couponCode": "sx0077",
+  "discountRate": 0.8,
+  "discountLabel": "8折优惠",
+  "annualStackable": true,
+  "verifiedAt": "2026-12-22",
+  "badges": ["编辑推荐第6名", "666GB大流量包", "¥96年付小包"],
+  "suitableFor": [
+    "在 ¥55 折后月预算内寻求 600GB+ 大流量的中重度用户",
+    "预算在 ¥96/年 左右、需要每月 60GB 常规流量的轻度用户"
+  ],
+  "cautions": [
+    "线路类型尚未明确披露为专线，需按直连/中转混合待核实对待",
+    "神行·年付特惠版（¥96/年）属于年付小包，不参与优惠码折上折活动"
+  ],
+  "rankingReason": "排在编辑推荐榜第 6 名。神行加速在同等 ¥68.88 档位给到了 666GB 流量（折后 ¥55.10/月），同时保留了 ¥96/年 的年付小包，在流量单价上具备一定吸引力，但线路透明度与长期实测数据尚待补充。",
+  "dimensions": [
+    {
+      "key": "line",
+      "label": "线路质量与类型",
+      "statusTag": "待核实",
+      "summary": "具体直连或中转线路架构待进一步取得确切资料后更新。"
+    },
+    {
+      "key": "stability",
+      "label": "网络稳定性",
+      "statusTag": "待核实",
+      "summary": "暂无独立稳定性监测记录，建议先以月付低档测试本地网络时段波动。"
+    },
+    {
+      "key": "speed",
+      "label": "速度与使用表现",
+      "statusTag": "待核实",
+      "summary": "暂无独立测速数据，不作速率承诺。"
+    },
+    {
+      "key": "support",
+      "label": "客服响应与处理",
+      "statusTag": "待核实",
+      "summary": "工单与售后响应效率尚待持续观察。"
+    },
+    {
+      "key": "value",
+      "label": "套餐价格与流量价值",
+      "statusTag": "用户提供",
+      "summary": "尊享包 666GB 折后 ¥55.10/月，在同价位大流量套餐中每 GB 参考成本较低；年付特惠版 ¥96/年（不参与折扣）。"
+    },
+    {
+      "key": "client",
+      "label": "客户端兼容与便利性",
+      "statusTag": "品牌公开资料",
+      "summary": "面向主流多端代理客户端，具体连接数限制以服务商页面为准。"
+    }
+  ],
+  "plans": [
+    {
+      "id": "sx-value",
+      "name": "神行·性价比包",
+      "billingCycle": "monthly",
+      "originalPrice": 19.88,
+      "priceUnit": "/月",
+      "trafficGB": 100,
+      "trafficDisplay": "100GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "sx-basic",
+      "name": "神行·基础包",
+      "billingCycle": "monthly",
+      "originalPrice": 24.88,
+      "priceUnit": "/月",
+      "trafficGB": 150,
+      "trafficDisplay": "150GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "sx-adv",
+      "name": "神行·进阶包",
+      "billingCycle": "monthly",
+      "originalPrice": 38.88,
+      "priceUnit": "/月",
+      "trafficGB": 300,
+      "trafficDisplay": "300GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "sx-ultra",
+      "name": "神行·尊享包",
+      "billingCycle": "monthly",
+      "originalPrice": 68.88,
+      "priceUnit": "/月",
+      "trafficGB": 666,
+      "trafficDisplay": "666GB/月",
+      "couponEligible": true,
+      "featured": true,
+      "note": "同价位高流量档位，折后参考价 ¥55.10/月"
+    },
+    {
+      "id": "sx-annual",
+      "name": "神行·年付特惠版",
+      "billingCycle": "annual_small_pack",
+      "originalPrice": 96,
+      "priceUnit": "/年",
+      "trafficGB": 60,
+      "trafficDisplay": "每月60GB",
+      "monthlyReset": true,
+      "couponEligible": false,
+      "note": "年付小包不参与优惠码活动"
+    }
+  ],
+  "summary": "神行加速在 TIMULU 排行榜中位列第 6 名。其套餐定价紧凑，从 ¥19.88/月（100GB）覆盖到 ¥68.88/月（666GB），并配有 ¥96/年（每月 60GB）的年付特惠小包，适合关注大流量月付性价比、愿意按月实测验证的用户。",
+  "featuredPlanNote": "月付大流量可关注「神行·尊享包（666GB，折后 ¥55.10/月）」，轻度用户可参考「神行·年付特惠版（¥96/年，不参与优惠码）」。",
+  "reviewSlug": "shenxing-review"
+}

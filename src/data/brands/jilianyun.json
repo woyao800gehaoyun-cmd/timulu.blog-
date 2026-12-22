@@ -1,0 +1,134 @@
+{
+  "slug": "jilianyun",
+  "name": "极连云",
+  "englishName": "JiLianYun",
+  "rank": 2,
+  "status": "active",
+  "tagline": "IEPL 专线，年付 96 元套餐支持叠加优惠码折上折，大流量梯度充足",
+  "lineType": "IEPL专线",
+  "lineSourceTag": "用户提供",
+  "isIEPL": true,
+  "affiliateUrl": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
+  "couponCode": "JLY888",
+  "discountRate": 0.8,
+  "discountLabel": "8折优惠（年付可叠加）",
+  "annualStackable": true,
+  "verifiedAt": "2026-12-22",
+  "badges": ["编辑推荐第2名", "IEPL专线", "年付折上折", "600GB不限时"],
+  "suitableFor": [
+    "希望以更低年付成本获得 IEPL 专线与每月 60GB 流量的长期用户",
+    "有 500GB—1TB 月度大流量需求的中重度用户",
+    "需要 600GB 大容量不限时流量包作为长期备用的消费者"
+  ],
+  "cautions": [
+    "600GB 不限时套餐单次投入相对较高（折后参考价 ¥319.20），建议先用月付验证本地网络适配度",
+    "独立长周期测速与客服响应时长记录尚待补充，实际速度与晚高峰体验受本地运营商影响"
+  ],
+  "rankingReason": "在 TIMULU 编辑推荐榜中位列第 2 名。极连云拥有明确的 IEPL 专线资料，同时在套餐设计上极具弹性：不仅月付 500GB 与 1TB 档位定价有竞争力，其限时年付套餐（¥96/年，每月 60GB）还支持叠加 8 折优惠码（折后参考价 ¥76.80/年），兼顾专线预期、长期成本与大流量扩展。",
+  "dimensions": [
+    {
+      "key": "line",
+      "label": "线路质量与类型",
+      "statusTag": "用户提供",
+      "summary": "已知线路资料为 IEPL 专线，适合对跨网传输质量与稳定性有较高预期的用户。"
+    },
+    {
+      "key": "stability",
+      "label": "网络稳定性",
+      "statusTag": "待核实",
+      "summary": "基于 IEPL 专线定位具备良好的稳定潜力，但晚高峰实际波动需结合用户所在地区与运营商验证。"
+    },
+    {
+      "key": "speed",
+      "label": "速度与使用表现",
+      "statusTag": "待核实",
+      "summary": "当前评价依据品牌线路与套餐资料，尚无独立测速带宽数值可供引用。"
+    },
+    {
+      "key": "support",
+      "label": "客服响应与处理",
+      "statusTag": "待核实",
+      "summary": "客服处理效率对主力机场至关重要，建议在购买大额不限时或年付前先测试工单与文档完善度。"
+    },
+    {
+      "key": "value",
+      "label": "套餐价格与流量价值",
+      "statusTag": "用户提供",
+      "summary": "限时年付套餐 ¥96/年可叠加 JLY888 享 8 折（参考价 ¥76.80/年），月付 500GB 折后 ¥48.00、1TB 折后 ¥97.60，另有 600GB 不限时可选。"
+    },
+    {
+      "key": "client",
+      "label": "客户端兼容与便利性",
+      "statusTag": "品牌公开资料",
+      "summary": "适配主流多端代理客户端，多设备同时使用限制与订阅格式请以服务商后台最新说明为准。"
+    }
+  ],
+  "plans": [
+    {
+      "id": "jly-basic",
+      "name": "基础套餐",
+      "billingCycle": "monthly",
+      "originalPrice": 18,
+      "priceUnit": "/月",
+      "trafficGB": 100,
+      "trafficDisplay": "100GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "jly-advanced",
+      "name": "进阶套餐",
+      "billingCycle": "monthly",
+      "originalPrice": 32,
+      "priceUnit": "/月",
+      "trafficGB": 200,
+      "trafficDisplay": "200GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "jly-flagship",
+      "name": "旗舰套餐",
+      "billingCycle": "monthly",
+      "originalPrice": 60,
+      "priceUnit": "/月",
+      "trafficGB": 500,
+      "trafficDisplay": "500GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "jly-ultimate",
+      "name": "尊享套餐",
+      "billingCycle": "monthly",
+      "originalPrice": 122,
+      "priceUnit": "/月",
+      "trafficGB": 1000,
+      "trafficDisplay": "1TB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "jly-onetime",
+      "name": "不限时套餐",
+      "billingCycle": "onetime",
+      "originalPrice": 399,
+      "priceUnit": "",
+      "trafficGB": 600,
+      "trafficDisplay": "600GB，用完为止",
+      "couponEligible": true
+    },
+    {
+      "id": "jly-annual",
+      "name": "限时年付套餐",
+      "billingCycle": "annual",
+      "originalPrice": 96,
+      "priceUnit": "/年",
+      "trafficGB": 60,
+      "trafficDisplay": "每月60GB",
+      "monthlyReset": true,
+      "couponEligible": true,
+      "featured": true,
+      "note": "重点推荐：年付套餐可叠加优惠码 JLY888 享折上折（参考价 ¥76.80/年）"
+    }
+  ],
+  "summary": "极连云在 TIMULU 年度编辑推荐榜位列第 2 名。作为明确标注 IEPL 专线的服务商，极连云在 500GB/1TB 大流量月付、600GB 大容量不限时以及可叠加 8 折优惠码的 ¥96 限时年付套餐之间形成了清晰梯度，适合既看重专线基础又注重长期流量规划的用户。",
+  "featuredPlanNote": "重点推荐「限时年付套餐（¥96/年，每月60GB）」，支持叠加优惠码 JLY888 享 8 折，折后参考价 ¥76.80/年。",
+  "reviewSlug": "jilianyun-review"
+}

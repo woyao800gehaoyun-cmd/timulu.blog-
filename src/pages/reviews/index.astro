@@ -1,0 +1,126 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { getBrandBySlug } from '@data/rankings';
+
+const reviews = (await getCollection('reviews')).sort(
+  (a, b) => a.data.rank - b.data.rank
+);
+---
+
+<BaseLayout
+  title="2026—2027机场品牌深度测评合集｜11家服务商消费者视角评测 - TIMULU"
+  description="完整收录TIMULU全部11家机场独立深度测评文章：光年梯第1、极连云第2、快狸第3及边缘节点、速界等品牌全面分析，聚焦线路、稳定性、套餐与优惠码。"
+  canonicalPath="/reviews/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '品牌深度测评', url: '/reviews/' },
+  ]}
+>
+  <section class="rev-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">品牌深度测评</span>
+      </nav>
+      <span class="eyebrow">IN-DEPTH REVIEWS · 消费者视角</span>
+      <h1>11 家机场品牌独立深度测评</h1>
+      <p class="rev-lead">
+        每一篇评测均基于最新 2026—2027 排行榜顺序与六维消费评价体系重写，严格区分已核实资料与待核实项，不编造测速与客服响应分钟数。
+      </p>
+    </div>
+  </section>
+
+  <section class="container rev-grid-wrap">
+    <div class="rev-list">
+      {reviews.map((entry) => {
+        const brand = getBrandBySlug(entry.data.brandSlug);
+        return (
+          <article class="rev-card card">
+            <div class="rev-meta">
+              <span class="mono rev-rank">第 {entry.data.rank} 名</span>
+              {brand && (
+                <span class:list={['badge', brand.isIEPL ? 'badge--iepl' : 'badge--muted']}>
+                  {brand.isIEPL ? 'IEPL专线' : '线路待核实'}
+                </span>
+              )}
+              <span class="rev-date mono">更新：{entry.data.updatedAt}</span>
+            </div>
+            <h2>
+              <a href={`/reviews/${entry.id}/`}>{entry.data.title}</a>
+            </h2>
+            <p>{entry.data.description}</p>
+            <div class="rev-actions">
+              <a href={`/reviews/${entry.id}/`} class="btn btn-primary btn-sm">阅读完整测评 →</a>
+              {brand && (
+                <a href={`/airports/${brand.slug}/`} class="btn btn-outline btn-sm">
+                  查看 {brand.name} 品牌档案
+                </a>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rev-hero {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 0 32px;
+  }
+  .rev-hero h1 {
+    margin: 10px 0 10px;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    color: var(--navy);
+  }
+  .rev-lead {
+    margin: 0;
+    color: var(--text-secondary);
+    max-width: 720px;
+  }
+  .rev-grid-wrap {
+    padding-top: 28px;
+  }
+  .rev-list {
+    display: grid;
+    gap: 16px;
+  }
+  .rev-card {
+    padding: 22px 24px;
+  }
+  .rev-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .rev-rank {
+    font-weight: 800;
+    color: var(--emerald);
+    font-size: 0.88rem;
+  }
+  .rev-date {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-left: auto;
+  }
+  .rev-card h2 {
+    margin: 0 0 8px;
+    font-size: 1.28rem;
+    line-height: 1.38;
+  }
+  .rev-card p {
+    margin: 0 0 14px;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+  .rev-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404) - TIMULU"
+  description="您访问的页面不存在或已迁移，请返回 TIMULU 首页或使用全站搜索查找相关机场档案与教程。"
+  canonicalPath="/404/"
+>
+  <section class="container" style="padding: 72px 20px; text-align: center;">
+    <span class="eyebrow eyebrow--amber">HTTP 404</span>
+    <h1 style="margin: 14px 0; color: var(--navy); font-size: 2.2rem;">未找到该页面</h1>
+    <p style="color: var(--text-secondary); margin-bottom: 24px;">
+      该链接可能已调整或输入有误，你可以返回年度排行榜或使用全站检索。
+    </p>
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+      <a href="/" class="btn btn-primary">返回首页</a>
+      <a href="/rankings/" class="btn btn-emerald">查看排行榜</a>
+      <a href="/search/" class="btn btn-outline">全站搜索</a>
+    </div>
+  </section>
+</BaseLayout>

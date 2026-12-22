@@ -1,0 +1,596 @@
+---
+import '../styles/global.css';
+import { getBrandCount } from '@data/rankings';
+import { COMMERCIAL_DISCLOSURE_SHORT } from '@data/links';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  publishedAt?: string;
+  updatedAt?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  jsonLdExtra?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  publishedAt,
+  updatedAt,
+  breadcrumbs = [],
+  jsonLdExtra = [],
+} = Astro.props;
+
+const siteUrl = 'https://timulu.blog';
+const normalizedPath = canonicalPath.endsWith('/')
+  ? canonicalPath
+  : `${canonicalPath}/`;
+const canonicalUrl = `${siteUrl}${normalizedPath === '//' ? '/' : normalizedPath}`;
+const brandCount = getBrandCount();
+
+const orgNode = {
+  '@type': 'Organization',
+  '@id': `${siteUrl}/#organization`,
+  name: 'TIMULU',
+  url: `${siteUrl}/`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${siteUrl}/favicon.svg`,
+    width: 512,
+    height: 512,
+  },
+  description:
+    'TIMULU 专注于 2026—2027 机场推荐排行榜、品牌数据库、IEPL 专线与线路科普、AI 网络环境与多平台客户端教程。',
+};
+
+const websiteNode = {
+  '@type': 'WebSite',
+  '@id': `${siteUrl}/#website`,
+  url: `${siteUrl}/`,
+  name: 'TIMULU',
+  inLanguage: 'zh-CN',
+  publisher: { '@id': `${siteUrl}/#organization` },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${siteUrl}/search/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const breadcrumbNode =
+  breadcrumbs.length > 0
+    ? {
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          item: item.url.startsWith('http') ? item.url : `${siteUrl}${item.url}`,
+        })),
+      }
+    : null;
+
+const graphNodes: Record<string, unknown>[] = [
+  orgNode,
+  websiteNode,
+  ...(breadcrumbNode ? [breadcrumbNode] : []),
+  ...jsonLdExtra,
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': graphNodes,
+};
+
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="TIMULU RSS 订阅"
+      href="/rss.xml"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="TIMULU" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${siteUrl}/og-default.svg`} />
+    {publishedAt && (
+      <meta property="article:published_time" content={publishedAt} />
+    )}
+    {updatedAt && (
+      <meta property="article:modified_time" content={updatedAt} />
+    )}
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- JSON-LD -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(jsonLd)}
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand-logo" aria-label="TIMULU 首页">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span class="brand-text">
+            <strong>TIMULU</strong>
+            <small>AIRPORT INTELLIGENCE</small>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="主导航">
+          <a
+            href="/rankings/"
+            class:list={[{ active: currentPath.startsWith('/rankings') }]}
+          >
+            排行榜
+          </a>
+          <a
+            href="/airports/"
+            class:list={[{ active: currentPath.startsWith('/airports') }]}
+          >
+            品牌库<span class="nav-count">{brandCount}</span>
+          </a>
+          <a
+            href="/reviews/"
+            class:list={[{ active: currentPath.startsWith('/reviews') }]}
+          >
+            深度测评
+          </a>
+          <a
+            href="/compare/"
+            class:list={[{ active: currentPath.startsWith('/compare') }]}
+          >
+            价格对比
+          </a>
+          <a
+            href="/coupons/"
+            class:list={[{ active: currentPath.startsWith('/coupons') }]}
+          >
+            优惠码
+          </a>
+          <a
+            href="/guides/"
+            class:list={[{ active: currentPath.startsWith('/guides') }]}
+          >
+            专题与教程
+          </a>
+          <a
+            href="/faq/"
+            class:list={[{ active: currentPath.startsWith('/faq') }]}
+          >
+            FAQ
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="/search/" class="search-btn" aria-label="全站搜索">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>搜索</span>
+          </a>
+          <button
+            type="button"
+            class="mobile-menu-toggle"
+            id="mobile-menu-btn"
+            aria-label="打开导航菜单"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <div class="container mobile-drawer-inner">
+          <a href="/">首页 · 2026—2027机场推荐</a>
+          <a href="/rankings/">年度排行榜（第1—{brandCount}名）</a>
+          <a href="/airports/">品牌数据库（{brandCount}家档案）</a>
+          <a href="/reviews/">品牌深度测评（全套长文）</a>
+          <a href="/compare/">机场价格与每GB对比工具</a>
+          <a href="/coupons/">优惠码与折上折计算中心</a>
+          <a href="/guides/">全站专题与客户端教程</a>
+          <a href="/faq/">常见问题 FAQ</a>
+          <a href="/about/">评价标准与透明声明</a>
+          <a href="/search/">全站检索</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-main" data-pagefind-body>
+      <slot />
+    </main>
+
+    <footer class="site-footer" data-pagefind-ignore>
+      <div class="container">
+        <div class="footer-disclosure">
+          {COMMERCIAL_DISCLOSURE_SHORT}
+        </div>
+        <div class="footer-grid">
+          <div class="footer-col footer-col--brand">
+            <div class="footer-brand">TIMULU.BLOG</div>
+            <p class="footer-desc">
+              2026—2027 机场推荐排行榜、品牌结构化数据库、优惠码计算引擎、AI 网络环境与全平台客户端知识库。坚持消费者立场与资料来源透明。
+            </p>
+            <div class="footer-meta">
+              <span>收录品牌：{brandCount} 家（动态扩展）</span>
+              <span>·</span>
+              <a href="/rss.xml">RSS</a>
+              <span>·</span>
+              <a href="/sitemap-index.xml">Sitemap</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h3>核心榜单与工具</h3>
+            <ul>
+              <li><a href="/rankings/">2026—2027 机场排行榜</a></li>
+              <li><a href="/airports/">11 家机场品牌数据库</a></li>
+              <li><a href="/reviews/">品牌深度测评汇总</a></li>
+              <li><a href="/compare/">机场价格与每GB对比工具</a></li>
+              <li><a href="/coupons/">8 折优惠码与折上折规则</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>客户端与 AI 专题</h3>
+            <ul>
+              <li><a href="/guides/ai-airport-chatgpt-claude-gemini/">AI 机场指南（ChatGPT/Claude/Gemini）</a></li>
+              <li><a href="/guides/clash-complete-guide/">Clash 全平台配置与分流教程</a></li>
+              <li><a href="/guides/ios-shadowrocket-stash-quantumultx/">iOS 小火箭 / Stash / QuanX</a></li>
+              <li><a href="/guides/windows-clients-clash-v2rayn/">Windows Clash Verge & v2rayN</a></li>
+              <li><a href="/guides/linux-proxy-clients-singbox-mihomo/">Linux sing-box & Mihomo 教程</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>线路、协议与透明声明</h3>
+            <ul>
+              <li><a href="/guides/airport-lines-iepl-iplc-bgp/">IEPL / IPLC / BGP / 中转直连</a></li>
+              <li><a href="/guides/native-residential-isp-ip-guide/">原生 IP、家宽住宅与机房 IP</a></li>
+              <li><a href="/guides/proxy-protocols-ss-vless-trojan-hysteria2/">SS / VLESS / Trojan / Hysteria2</a></li>
+              <li><a href="/guides/network-troubleshooting-handbook/">晚高峰卡顿与连接故障排查</a></li>
+              <li><a href="/about/">关于 TIMULU 与评价体系</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026—2027 TIMULU.BLOG · 保留所有原创内容权利</span>
+          <span>数据与价格以服务商最新结算页为准</span>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        const btn = document.getElementById('mobile-menu-btn');
+        const drawer = document.getElementById('mobile-drawer');
+        if (btn && drawer) {
+          btn.addEventListener('click', () => {
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', String(!expanded));
+            drawer.hidden = expanded;
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--navy);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1.05rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .brand-text strong {
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+  }
+
+  .brand-text small {
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    color: var(--emerald);
+    font-weight: 700;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .desktop-nav a {
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .desktop-nav a:hover,
+  .desktop-nav a.active {
+    background: var(--bg-soft);
+    color: var(--navy);
+  }
+
+  .desktop-nav a.active {
+    box-shadow: inset 0 -2px 0 var(--emerald);
+  }
+
+  .nav-count {
+    font-size: 0.72rem;
+    background: var(--emerald-soft);
+    color: #1c6654;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-main);
+    color: var(--navy);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .search-btn:hover {
+    border-color: var(--emerald);
+    background: var(--bg-white);
+  }
+
+  .mobile-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-white);
+    color: var(--navy);
+    cursor: pointer;
+  }
+
+  .mobile-drawer {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .mobile-drawer-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding-top: 10px;
+    padding-bottom: 16px;
+  }
+
+  .mobile-drawer-inner a {
+    padding: 11px 6px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--navy);
+  }
+
+  .mobile-drawer-inner a:last-child {
+    border-bottom: none;
+  }
+
+  @media (max-width: 980px) {
+    .desktop-nav {
+      display: none;
+    }
+    .mobile-menu-toggle {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .search-btn span {
+      display: none;
+    }
+    .brand-text small {
+      display: none;
+    }
+  }
+
+  .site-main {
+    flex: 1;
+  }
+
+  .site-footer {
+    margin-top: 72px;
+    background: var(--navy);
+    color: #d6e0e6;
+    padding: 40px 0 28px;
+  }
+
+  .footer-disclosure {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: #e6eef2;
+    margin-bottom: 32px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .footer-brand {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+
+  .footer-desc {
+    font-size: 0.86rem;
+    line-height: 1.7;
+    color: #b7c6cf;
+    margin: 0 0 14px;
+  }
+
+  .footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: #9bb1bd;
+  }
+
+  .footer-meta a {
+    color: var(--emerald-soft);
+  }
+
+  .footer-col h3 {
+    font-size: 0.92rem;
+    color: #ffffff;
+    margin: 0 0 12px;
+    font-weight: 700;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-col li {
+    margin-bottom: 8px;
+  }
+
+  .footer-col a {
+    color: #c2d1da;
+    font-size: 0.86rem;
+  }
+
+  .footer-col a:hover {
+    color: #ffffff;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 20px;
+    font-size: 0.8rem;
+    color: #98adb9;
+  }
+
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

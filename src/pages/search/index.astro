@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="全站搜索｜检索机场品牌、优惠码、测评与客户端教程 - TIMULU"
+  description="使用 Pagefind 静态全文检索快速查找 TIMULU 收录的 11 家机场品牌、8 折优惠码、深度测评、IEPL 线路与全平台客户端教程。"
+  canonicalPath="/search/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '全站搜索', url: '/search/' },
+  ]}
+>
+  <section class="search-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">全站搜索</span>
+      </nav>
+      <span class="eyebrow">PAGEFIND STATIC SEARCH</span>
+      <h1>全站内容检索</h1>
+      <p class="search-sub">
+        输入品牌名（如光年梯、极连云、快狸）、优惠码、客户端（Clash、小火箭、v2rayN、sing-box）或关键词（IEPL、ChatGPT、Claude、晚高峰）实时检索。
+      </p>
+    </div>
+  </section>
+
+  <section class="container search-wrap">
+    <div class="card search-card">
+      <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+      <div id="pagefind-search"></div>
+      <div id="search-fallback" class="notice" style="display:none;margin-top:16px;">
+        提示：全站搜索索引在执行生产构建（<code>npm run build</code>）后由 Pagefind 自动生成。开发预览模式可直接通过顶部导航访问全部页面。
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const script = document.createElement('script');
+      script.src = '/pagefind/pagefind-ui.js';
+      script.onload = function () {
+        if (window.PagefindUI) {
+          const ui = new window.PagefindUI({
+            element: '#pagefind-search',
+            showSubResults: true,
+            showImages: false,
+            translations: {
+              placeholder: '搜索品牌、优惠码、线路、AI 或客户端教程...',
+              clear_search: '清空',
+              load_more: '加载更多结果',
+              zero_results: '未找到与“[SEARCH_TERM]”相关的页面',
+              many_results: '共找到 [COUNT] 条与“[SEARCH_TERM]”相关的结果',
+              one_result: '共找到 1 条与“[SEARCH_TERM]”相关的结果',
+            },
+          });
+          const q = new URLSearchParams(window.location.search).get('q');
+          if (q) {
+            ui.triggerSearch(q);
+          }
+        }
+      };
+      script.onerror = function () {
+        const fb = document.getElementById('search-fallback');
+        if (fb) fb.style.display = 'block';
+      };
+      document.head.appendChild(script);
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .search-hero {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 0 30px;
+  }
+  .search-hero h1 {
+    margin: 10px 0 8px;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    color: var(--navy);
+  }
+  .search-sub {
+    margin: 0;
+    color: var(--text-secondary);
+    max-width: 700px;
+  }
+  .search-wrap {
+    padding-top: 28px;
+  }
+  .search-card {
+    padding: 24px;
+    min-height: 260px;
+  }
+</style>

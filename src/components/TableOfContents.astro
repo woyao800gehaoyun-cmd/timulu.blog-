@@ -1,0 +1,96 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const filtered = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{filtered.length > 0 && (
+  <aside class="toc-card card" aria-label="文章目录">
+    <details open class="toc-details">
+      <summary class="toc-title">
+        <span>本文目录</span>
+        <small>{filtered.length} 节</small>
+      </summary>
+      <nav class="toc-list">
+        {filtered.map((h) => (
+          <a
+            href={`#${h.slug}`}
+            class:list={['toc-link', h.depth === 3 && 'toc-link--sub']}
+          >
+            {h.text}
+          </a>
+        ))}
+      </nav>
+    </details>
+  </aside>
+)}
+
+<style>
+  .toc-card {
+    padding: 16px 18px;
+    position: sticky;
+    top: 84px;
+    max-height: calc(100vh - 108px);
+    overflow-y: auto;
+  }
+
+  .toc-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--navy);
+    cursor: pointer;
+    list-style: none;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .toc-title small {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.78rem;
+  }
+
+  .toc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .toc-link {
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    padding: 3px 0;
+  }
+
+  .toc-link:hover {
+    color: var(--emerald);
+  }
+
+  .toc-link--sub {
+    padding-left: 12px;
+    font-size: 0.8rem;
+    border-left: 2px solid var(--border);
+  }
+
+  @media (max-width: 1024px) {
+    .toc-card {
+      position: static;
+      max-height: none;
+      margin-bottom: 24px;
+    }
+  }
+</style>

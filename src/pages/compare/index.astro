@@ -1,0 +1,458 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getActiveBrands } from '@data/rankings';
+import {
+  getBrandCalculatedPlans,
+  DISCOUNT_PRICE_DISCLAIMER,
+  SMALL_ANNUAL_PACK_NOTICE,
+} from '@data/coupons';
+import { AFFILIATE_REL } from '@data/links';
+
+const brands = getActiveBrands();
+
+const serializedBrands = brands.map((b) => ({
+  slug: b.slug,
+  name: b.name,
+  rank: b.rank,
+  lineType: b.lineType,
+  isIEPL: b.isIEPL,
+  couponCode: b.couponCode,
+  affiliateUrl: b.affiliateUrl,
+  plans: getBrandCalculatedPlans(b),
+}));
+---
+
+<BaseLayout
+  title="机场价格对比工具与每GB成本计算器｜11家品牌8折横向对比 - TIMULU"
+  description="在线对比光年梯、极连云、快狸、边缘节点、速界等11家机场的月付、年付、年付小包与不限时套餐，自动计算8折优惠码后参考价与每GB成本，并严格排除年付小包折上折。"
+  canonicalPath="/compare/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场价格对比工具', url: '/compare/' },
+  ]}
+>
+  <section class="cmp-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">机场价格对比工具</span>
+      </nav>
+      <span class="eyebrow">DATA STUDIO · INTERACTIVE COMPARATOR</span>
+      <h1>机场价格与每 GB 成本横向对比工具</h1>
+      <p class="cmp-lead">
+        自由挑选任意品牌与套餐进行并排对比，实时查看折扣前原价、8 折优惠码、折后参考价、是否支持折上折与分周期每 GB 成本。
+      </p>
+    </div>
+  </section>
+
+  <section class="container cmp-body">
+    <!-- Side-by-side 3-slot interactive picker -->
+    <div class="card picker-panel">
+      <div class="picker-head">
+        <h2>多品牌自选对比（最多同时并排 3 组套餐）</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="reset-compare-btn">
+          恢复默认（前三名对比）
+        </button>
+      </div>
+
+      <div class="slots-grid" id="compare-slots">
+        {[0, 1, 2].map((idx) => (
+          <div class="slot-card" data-slot={idx}>
+            <div class="slot-label mono">对比组 0{idx + 1}</div>
+            <label class="field-label">
+              <span>选择品牌</span>
+              <select class="slot-brand-select" data-slot={idx}>
+                {brands.map((b) => (
+                  <option value={b.slug} selected={idx === b.rank - 1}>
+                    #{b.rank} {b.name}（{b.isIEPL ? 'IEPL专线' : '线路待核实'}）
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label class="field-label">
+              <span>选择套餐</span>
+              <select class="slot-plan-select" data-slot={idx}></select>
+            </label>
+            <div class="slot-result" data-slot-result={idx}></div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Full Filterable Matrix Table -->
+    <div class="card matrix-panel">
+      <div class="matrix-head">
+        <div>
+          <h2>全库 {brands.length} 家品牌套餐横向检索表</h2>
+          <p class="matrix-sub">
+            特别说明：每 GB 成本仅用于同周期套餐横向参考；不限时套餐（用完为止）与月度重置套餐不可直接混为一谈；年付每月重置流量按 12 个月总额折算。
+          </p>
+        </div>
+        <div class="cycle-tabs" role="group" aria-label="按周期筛选">
+          <button type="button" class="cycle-tab active" data-cycle="all">全部套餐</button>
+          <button type="button" class="cycle-tab" data-cycle="monthly">月付套餐</button>
+          <button type="button" class="cycle-tab" data-cycle="annual">可折上折年付</button>
+          <button type="button" class="cycle-tab" data-cycle="annual_small_pack">年付小包（不折）</button>
+          <button type="button" class="cycle-tab" data-cycle="onetime">不限时流量</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table" id="matrix-table">
+          <thead>
+            <tr>
+              <th>排名 / 品牌</th>
+              <th>套餐名称</th>
+              <th>周期类型</th>
+              <th>流量规格</th>
+              <th>原价</th>
+              <th>优惠码</th>
+              <th>折后参考价</th>
+              <th>每GB参考成本</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="notice notice--amber" style="margin-top: 16px;">
+        <strong>计价与排错提示：</strong>{DISCOUNT_PRICE_DISCLAIMER} 年付小包均适用规则：「{SMALL_ANNUAL_PACK_NOTICE}」
+      </div>
+    </div>
+  </section>
+
+  <script
+    is:inline
+    define:vars={{ serializedBrands, AFFILIATE_REL, SMALL_ANNUAL_PACK_NOTICE }}
+  >
+    (function () {
+      const cycleLabels = {
+        monthly: '月付套餐',
+        annual: '年付套餐',
+        annual_small_pack: '年付小包',
+        onetime: '不限时流量',
+      };
+
+      const fmtCNY = (n) => '¥' + Number(n).toFixed(2);
+      const fmtOrig = (n) => (Number.isInteger(n) ? '¥' + n : '¥' + Number(n).toFixed(2));
+
+      function getBrand(slug) {
+        return serializedBrands.find((b) => b.slug === slug) || serializedBrands[0];
+      }
+
+      function populatePlans(slotIdx) {
+        const brandSelect = document.querySelector(`.slot-brand-select[data-slot="${slotIdx}"]`);
+        const planSelect = document.querySelector(`.slot-plan-select[data-slot="${slotIdx}"]`);
+        const brand = getBrand(brandSelect.value);
+        planSelect.innerHTML = '';
+        brand.plans.forEach((p, idx) => {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = `${p.name}（${fmtOrig(p.originalPrice)}${p.priceUnit} · ${p.trafficDisplay}）`;
+          if (idx === 0) opt.selected = true;
+          planSelect.appendChild(opt);
+        });
+        renderSlot(slotIdx);
+      }
+
+      function renderSlot(slotIdx) {
+        const brandSelect = document.querySelector(`.slot-brand-select[data-slot="${slotIdx}"]`);
+        const planSelect = document.querySelector(`.slot-plan-select[data-slot="${slotIdx}"]`);
+        const box = document.querySelector(`[data-slot-result="${slotIdx}"]`);
+        const brand = getBrand(brandSelect.value);
+        const plan = brand.plans.find((p) => p.id === planSelect.value) || brand.plans[0];
+        if (!plan || !box) return;
+
+        const eligible = plan.couponEligible && plan.billingCycle !== 'annual_small_pack';
+        const perGBHtml =
+          plan.pricePerGBDiscounted !== null
+            ? `<div class="res-row"><span>每GB参考</span><strong class="mono">¥${plan.pricePerGBDiscounted.toFixed(2)}/GB</strong></div>
+               <div class="res-note">${plan.perGBUnitNote}</div>`
+            : '';
+
+        box.innerHTML = `
+          <div class="res-top">
+            <span class="badge ${brand.isIEPL ? 'badge--iepl' : 'badge--muted'}">${brand.isIEPL ? 'IEPL专线' : '线路待核实'}</span>
+            <span class="badge badge--muted">${cycleLabels[plan.billingCycle]}</span>
+          </div>
+          <div class="res-price-block">
+            <div class="res-orig mono">原价：${fmtOrig(plan.originalPrice)}${plan.priceUnit}</div>
+            <div class="res-final mono">${fmtCNY(plan.discountedPrice)}${plan.priceUnit}</div>
+            <div class="res-rule ${eligible ? 'ok' : 'warn'}">${plan.couponMessage}</div>
+          </div>
+          <div class="res-rows">
+            <div class="res-row"><span>流量规格</span><strong class="mono">${plan.trafficDisplay}</strong></div>
+            <div class="res-row"><span>专属优惠码</span><strong class="mono">${brand.couponCode}</strong></div>
+            <div class="res-row"><span>允许折上折</span><strong>${eligible ? '支持（×0.8）' : '不支持'}</strong></div>
+            ${perGBHtml}
+          </div>
+          <div class="res-actions">
+            <a href="/airports/${brand.slug}/" class="btn btn-outline btn-sm">品牌档案</a>
+            <a href="${brand.affiliateUrl}" target="_blank" rel="${AFFILIATE_REL}" class="btn btn-emerald btn-sm">前往注册 ↗</a>
+          </div>
+        `;
+      }
+
+      [0, 1, 2].forEach((idx) => {
+        const bSel = document.querySelector(`.slot-brand-select[data-slot="${idx}"]`);
+        const pSel = document.querySelector(`.slot-plan-select[data-slot="${idx}"]`);
+        bSel.addEventListener('change', () => populatePlans(idx));
+        pSel.addEventListener('change', () => renderSlot(idx));
+        populatePlans(idx);
+      });
+
+      const resetBtn = document.getElementById('reset-compare-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          [0, 1, 2].forEach((idx) => {
+            const bSel = document.querySelector(`.slot-brand-select[data-slot="${idx}"]`);
+            if (serializedBrands[idx]) {
+              bSel.value = serializedBrands[idx].slug;
+              populatePlans(idx);
+            }
+          });
+        });
+      }
+
+      // Render Full Matrix Table
+      const tbody = document.getElementById('matrix-tbody');
+      function renderMatrix(cycleFilter) {
+        if (!tbody) return;
+        const rows = [];
+        serializedBrands.forEach((b) => {
+          b.plans.forEach((p) => {
+            if (cycleFilter !== 'all' && p.billingCycle !== cycleFilter) return;
+            const eligible = p.couponEligible && p.billingCycle !== 'annual_small_pack';
+            rows.push(`
+              <tr>
+                <td>
+                  <strong class="mono">#${b.rank}</strong>
+                  <a href="/airports/${b.slug}/" style="font-weight:700;margin-left:4px;">${b.name}</a>
+                  <div style="font-size:0.75rem;color:var(--text-secondary);">${b.isIEPL ? 'IEPL专线' : '线路待核实'}</div>
+                </td>
+                <td><strong>${p.name}</strong></td>
+                <td><span class="badge ${p.billingCycle === 'annual_small_pack' ? 'badge--amber' : 'badge--muted'}">${cycleLabels[p.billingCycle]}</span></td>
+                <td class="mono">${p.trafficDisplay}</td>
+                <td class="mono">${fmtOrig(p.originalPrice)}${p.priceUnit}</td>
+                <td class="mono">${eligible ? b.couponCode : '不适用'}</td>
+                <td class="mono" style="font-weight:800;color:${eligible ? 'var(--emerald)' : 'var(--navy)'};">
+                  ${fmtCNY(p.discountedPrice)}${p.priceUnit}
+                </td>
+                <td>
+                  <div class="mono" style="font-weight:700;">${p.pricePerGBDiscounted !== null ? '¥' + p.pricePerGBDiscounted.toFixed(2) + '/GB' : '-'}</div>
+                  <div style="font-size:0.74rem;color:var(--text-secondary);">${p.perGBUnitNote}</div>
+                </td>
+                <td>
+                  <a href="${b.affiliateUrl}" target="_blank" rel="${AFFILIATE_REL}" class="btn btn-emerald btn-sm">注册 ↗</a>
+                </td>
+              </tr>
+            `);
+          });
+        });
+        tbody.innerHTML = rows.join('');
+      }
+
+      const cycleTabs = document.querySelectorAll('.cycle-tab');
+      cycleTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          cycleTabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          renderMatrix(tab.getAttribute('data-cycle'));
+        });
+      });
+
+      renderMatrix('all');
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .cmp-hero {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 0 32px;
+  }
+
+  .cmp-hero h1 {
+    margin: 10px 0 10px;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    color: var(--navy);
+  }
+
+  .cmp-lead {
+    margin: 0;
+    color: var(--text-secondary);
+    max-width: 720px;
+  }
+
+  .cmp-body {
+    padding-top: 28px;
+    display: grid;
+    gap: 24px;
+  }
+
+  .picker-panel,
+  .matrix-panel {
+    padding: 24px;
+  }
+
+  .picker-head,
+  .matrix-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .picker-head h2,
+  .matrix-head h2 {
+    margin: 0 0 4px;
+    font-size: 1.28rem;
+    color: var(--navy);
+  }
+
+  .matrix-sub {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    max-width: 660px;
+  }
+
+  .slots-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .slot-card {
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .slot-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--emerald);
+  }
+
+  .field-label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .field-label select {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-white);
+    font-size: 0.86rem;
+    color: var(--text-main);
+  }
+
+  .slot-result :global(.res-top) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .slot-result :global(.res-price-block) {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+
+  .slot-result :global(.res-orig) {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  .slot-result :global(.res-final) {
+    font-size: 1.38rem;
+    font-weight: 800;
+    color: var(--emerald);
+    margin: 2px 0 4px;
+  }
+
+  .slot-result :global(.res-rule) {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .slot-result :global(.res-rule.warn) {
+    color: #8c530e;
+    font-weight: 600;
+  }
+
+  .slot-result :global(.res-rows) {
+    display: grid;
+    gap: 6px;
+    font-size: 0.84rem;
+    margin-bottom: 12px;
+  }
+
+  .slot-result :global(.res-row) {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .slot-result :global(.res-note) {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  .slot-result :global(.res-actions) {
+    display: flex;
+    gap: 8px;
+  }
+
+  .cycle-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cycle-tab {
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-main);
+    color: var(--navy);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .cycle-tab.active {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: var(--navy);
+  }
+
+  @media (max-width: 980px) {
+    .slots-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .picker-panel,
+    .matrix-panel {
+      padding: 16px;
+    }
+  }
+</style>

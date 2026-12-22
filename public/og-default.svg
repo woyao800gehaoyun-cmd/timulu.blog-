@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#142A3B"/>
+  <rect x="48" y="48" width="1104" height="534" rx="20" fill="#203D51" stroke="#2F927B" stroke-width="2"/>
+  <text x="96" y="150" fill="#DCEFE8" font-family="sans-serif" font-size="24" font-weight="700" letter-spacing="4">TIMULU.BLOG · AIRPORT INTELLIGENCE</text>
+  <text x="96" y="275" fill="#FFFFFF" font-family="sans-serif" font-size="60" font-weight="800">2026—2027 机场推荐排行榜</text>
+  <text x="96" y="345" fill="#DCEFE8" font-family="sans-serif" font-size="28">11家品牌动态数据库 · IEPL专线解析 · 8折优惠码计算 · AI与客户端指南</text>
+  <rect x="96" y="430" width="240" height="54" rx="10" fill="#2F927B"/>
+  <text x="132" y="465" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="700">timulu.blog</text>
+</svg>

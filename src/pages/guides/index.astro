@@ -1,0 +1,153 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('guides');
+const categories = [
+  '选机指南',
+  '线路与IP',
+  '协议与原理',
+  '客户端教程',
+  'AI网络环境',
+  '流媒体与排错',
+] as const;
+
+const grouped = categories.map((cat) => ({
+  cat,
+  items: guides.filter((g) => g.data.category === cat),
+}));
+---
+
+<BaseLayout
+  title="机场专题、客户端教程与网络技术知识库｜全站长文目录 - TIMULU"
+  description="覆盖稳定机场选购、IEPL/IPLC/BGP线路、原生住宅IP、SS/VLESS/Trojan/Hysteria2协议、Windows/Mac/iOS/Android/Linux客户端教程与ChatGPT/Claude/Gemini AI网络指南。"
+  canonicalPath="/guides/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '专题与教程', url: '/guides/' },
+  ]}
+>
+  <section class="guides-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">专题与教程</span>
+      </nav>
+      <span class="eyebrow">KNOWLEDGE CLUSTERS · FULL LIBRARY</span>
+      <h1>机场专题、客户端教程与网络技术知识库</h1>
+      <p class="guides-lead">
+        按搜索意图与使用场景组织的支柱长文库，涵盖选机方法、线路协议原理、全平台客户端实操、AI 使用环境与故障排查。
+      </p>
+    </div>
+  </section>
+
+  <section class="container guides-body">
+    {grouped.map(({ cat, items }) =>
+      items.length > 0 && (
+        <div class="cluster-section">
+          <div class="cluster-head">
+            <h2>{cat}</h2>
+            <span class="mono cluster-count">{items.length} 篇专题</span>
+          </div>
+          <div class="cluster-grid">
+            {items.map((g) => (
+              <a href={`/guides/${g.id}/`} class="card guide-card">
+                <div class="guide-card-top">
+                  <span class="badge">{g.data.primaryKeyword}</span>
+                  {g.data.osTag && <span class="badge badge--amber">{g.data.osTag}</span>}
+                </div>
+                <h3>{g.data.title}</h3>
+                <p>{g.data.description}</p>
+                <div class="guide-card-foot mono">更新：{g.data.updatedAt} →</div>
+              </a>
+            ))}
+          </div>
+        </div>
+      )
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  .guides-hero {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 0 32px;
+  }
+  .guides-hero h1 {
+    margin: 10px 0 10px;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    color: var(--navy);
+  }
+  .guides-lead {
+    margin: 0;
+    color: var(--text-secondary);
+    max-width: 720px;
+  }
+  .guides-body {
+    padding-top: 32px;
+    display: grid;
+    gap: 36px;
+  }
+  .cluster-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  .cluster-head h2 {
+    margin: 0;
+    font-size: 1.38rem;
+    color: var(--navy);
+  }
+  .cluster-count {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+  .cluster-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .guide-card {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.18s ease, transform 0.14s ease;
+  }
+  .guide-card:hover {
+    border-color: var(--emerald);
+    transform: translateY(-2px);
+  }
+  .guide-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .guide-card h3 {
+    margin: 0;
+    font-size: 1.12rem;
+    color: var(--navy);
+    line-height: 1.4;
+  }
+  .guide-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .guide-card-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    font-size: 0.8rem;
+    color: var(--emerald);
+    font-weight: 700;
+  }
+  @media (max-width: 768px) {
+    .cluster-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

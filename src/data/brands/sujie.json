@@ -1,0 +1,135 @@
+{
+  "slug": "sujie",
+  "name": "速界",
+  "englishName": "SuJie",
+  "rank": 5,
+  "status": "active",
+  "tagline": "¥15 起步五档月付覆盖 50GB 至 1TB，另提供 ¥90/年 限时年付（每月70GB）",
+  "lineType": "待核实（存在直连/中转等形式，待进一步确认）",
+  "lineSourceTag": "待核实",
+  "isIEPL": false,
+  "affiliateUrl": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+  "couponCode": "sujie888",
+  "discountRate": 0.8,
+  "discountLabel": "8折优惠",
+  "annualStackable": true,
+  "verifiedAt": "2026-12-22",
+  "badges": ["编辑推荐第5名", "¥15月付入门", "¥90年付小包"],
+  "suitableFor": [
+    "想用 ¥12—¥20 折后月付预算灵活试用的用户",
+    "预算在 ¥90/年 左右、需要每月 70GB 且不限速的轻度年付用户"
+  ],
+  "cautions": [
+    "具体线路结构（直连/中转比例）尚未取得确切核实资料",
+    "限时年付（¥90/年，每月70GB）属于年付小包，不参与优惠码折上折活动；1TB 跃迁版月付定价偏高"
+  ],
+  "rankingReason": "排在编辑推荐榜第 5 位。速界提供 ¥15/月（50GB）到 ¥200/月（1TB）的五档月付以及 ¥90/年（每月 70GB）的限时年付小包，起步门槛低且年付流量配额充足，但在线路透明度上暂不及前列专线品牌。",
+  "dimensions": [
+    {
+      "key": "line",
+      "label": "线路质量与类型",
+      "statusTag": "待核实",
+      "summary": "尚未取得具体线路构成与运营商核实资料，按直连/中转混合待核实状态标注。"
+    },
+    {
+      "key": "stability",
+      "label": "网络稳定性",
+      "statusTag": "待核实",
+      "summary": "暂无独立在线率与晚高峰监控数据，建议以基础套餐月付实测。"
+    },
+    {
+      "key": "speed",
+      "label": "速度与使用表现",
+      "statusTag": "待核实",
+      "summary": "暂无独立实测速率数据。"
+    },
+    {
+      "key": "support",
+      "label": "客服响应与处理",
+      "statusTag": "待核实",
+      "summary": "售后与工单响应速度待进一步实测验证。"
+    },
+    {
+      "key": "value",
+      "label": "套餐价格与流量价值",
+      "statusTag": "用户提供",
+      "summary": "极速版 130GB 折后 ¥20.00/月、超速版 260GB 折后 ¥40.00/月处于常规区间，跃迁版 1TB 折后 ¥160.00/月偏贵。"
+    },
+    {
+      "key": "client",
+      "label": "客户端兼容与便利性",
+      "statusTag": "品牌公开资料",
+      "summary": "适配主流代理客户端订阅导入，具体设备数限制以服务商页面为准。"
+    }
+  ],
+  "plans": [
+    {
+      "id": "sj-basic",
+      "name": "基础套餐",
+      "billingCycle": "monthly",
+      "originalPrice": 15,
+      "priceUnit": "/月",
+      "trafficGB": 50,
+      "trafficDisplay": "50GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "sj-fast",
+      "name": "极速版",
+      "billingCycle": "monthly",
+      "originalPrice": 25,
+      "priceUnit": "/月",
+      "trafficGB": 130,
+      "trafficDisplay": "130GB/月",
+      "couponEligible": true,
+      "featured": true,
+      "note": "常规月付主力档位，折后参考价 ¥20.00/月"
+    },
+    {
+      "id": "sj-super",
+      "name": "超速版",
+      "billingCycle": "monthly",
+      "originalPrice": 50,
+      "priceUnit": "/月",
+      "trafficGB": 260,
+      "trafficDisplay": "260GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "sj-light",
+      "name": "光速版",
+      "billingCycle": "monthly",
+      "originalPrice": 99,
+      "priceUnit": "/月",
+      "trafficGB": 550,
+      "trafficDisplay": "550GB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "sj-warp",
+      "name": "跃迁版",
+      "billingCycle": "monthly",
+      "originalPrice": 200,
+      "priceUnit": "/月",
+      "trafficGB": 1000,
+      "trafficDisplay": "1TB/月",
+      "couponEligible": true
+    },
+    {
+      "id": "sj-annual-small",
+      "name": "限时年付",
+      "billingCycle": "annual_small_pack",
+      "originalPrice": 90,
+      "priceUnit": "/年",
+      "trafficGB": 70,
+      "trafficDisplay": "每月70GB",
+      "monthlyReset": true,
+      "couponEligible": false,
+      "featured": true,
+      "note": "标注不限速，年付小包不参与优惠码折上折活动"
+    }
+  ],
+  "summary": "速界位列 TIMULU 年度编辑推荐榜第 5 名。除从 50GB 到 1TB 的五档月付（用码 sujie888 折后 ¥12.00/月起）外，还提供 ¥90/年（每月 70GB、不限速）的限时年付小包，兼顾按月试错与轻度长期使用。",
+  "featuredPlanNote": "月付先用「基础套餐（折后 ¥12.00/月）」验证，轻度长用可看「限时年付（¥90/年，每月70GB，不参与优惠码）」。",
+  "reviewSlug": "sujie-review"
+}

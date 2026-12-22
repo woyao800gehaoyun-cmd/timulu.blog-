@@ -1,0 +1,99 @@
+---
+interface Props {
+  code: string;
+  label?: string;
+  compact?: boolean;
+}
+
+const { code, label = '复制优惠码', compact = false } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={['coupon-copy-btn', { 'coupon-copy-btn--compact': compact }]}
+  data-coupon-code={code}
+  aria-label={`复制优惠码 ${code}`}
+>
+  <span class="coupon-code mono">{code}</span>
+  <span class="coupon-action">{label}</span>
+</button>
+
+<script is:inline>
+  if (!window.__timuluCouponBound) {
+    window.__timuluCouponBound = true;
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.coupon-copy-btn');
+      if (!btn) return;
+      const code = btn.getAttribute('data-coupon-code');
+      const actionEl = btn.querySelector('.coupon-action');
+      if (!code) return;
+      const onSuccess = () => {
+        btn.classList.add('copied');
+        const oldText = actionEl ? actionEl.textContent : '';
+        if (actionEl) actionEl.textContent = '已复制';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          if (actionEl) actionEl.textContent = oldText || '复制优惠码';
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(onSuccess).catch(() => {
+          const input = document.createElement('input');
+          input.value = code;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          document.body.removeChild(input);
+          onSuccess();
+        });
+      }
+    });
+  }
+</script>
+
+<style>
+  .coupon-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--emerald);
+    background: var(--emerald-soft);
+    color: var(--navy);
+    cursor: pointer;
+    font-size: 0.86rem;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .coupon-copy-btn:hover {
+    background: #cde7de;
+  }
+
+  .coupon-copy-btn.copied {
+    background: var(--emerald);
+    color: #ffffff;
+    border-style: solid;
+  }
+
+  .coupon-copy-btn.copied .coupon-code {
+    color: #ffffff;
+  }
+
+  .coupon-copy-btn--compact {
+    padding: 4px 9px;
+    font-size: 0.8rem;
+  }
+
+  .coupon-code {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--navy);
+  }
+
+  .coupon-action {
+    font-size: 0.78rem;
+    font-weight: 600;
+    opacity: 0.9;
+  }
+</style>

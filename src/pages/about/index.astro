@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import {
+  EDITORIAL_RANKING_DISCLAIMER,
+  COMMERCIAL_DISCLOSURE_SHORT,
+  DATA_LIMITATION_NOTICE,
+} from '@data/links';
+---
+
+<BaseLayout
+  title="关于 TIMULU｜六维消费者评价标准、数据真实性原则与商业披露 - TIMULU"
+  description="了解 TIMULU.BLOG 的编辑立场、六大消费者评价维度、资料来源标签规范（用户提供/品牌公开/独立测试/待核实）以及推广链接商业披露政策。"
+  canonicalPath="/about/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '关于 TIMULU', url: '/about/' },
+  ]}
+>
+  <section class="about-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">关于 TIMULU</span>
+      </nav>
+      <span class="eyebrow">TRANSPARENCY & METHODOLOGY</span>
+      <h1>关于 TIMULU 与编辑评价准则</h1>
+      <p class="about-lead">
+        TIMULU 致力于以结构化数据库与消费者视角，帮助用户理清机场线路、套餐定价、优惠码规则与客户端配置，拒绝虚假测速与夸大宣传。
+      </p>
+    </div>
+  </section>
+
+  <section class="container about-content">
+    <div class="card prose about-card">
+      <h2>一、编辑排行榜立场说明</h2>
+      <p>{EDITORIAL_RANKING_DISCLAIMER}</p>
+      <p>{DATA_LIMITATION_NOTICE}</p>
+
+      <h2>二、六大消费者评价维度</h2>
+      <ol>
+        <li><strong>线路质量与线路类型</strong>：明确区分已核实的 IEPL 专线与尚待进一步核实的直连/中转线路，绝不把所有品牌统统贴上“专线”标签。</li>
+        <li><strong>网络稳定性</strong>：关注跨网波动与晚高峰可用预期，无长期监控记录时不编造“99.99% 在线率”。</li>
+        <li><strong>速度与实际使用表现</strong>：区分纸面带宽与实际浏览、视频、AI 交互体验，无实测数据时不编造延迟毫秒数。</li>
+        <li><strong>客服响应与问题处理</strong>：工单响应与故障公告透明度对长期体验影响极大，不编造“3 分钟解决”类话术。</li>
+        <li><strong>套餐价格与流量价值</strong>：区分月付、年付、年付小包与不限时流量，保留原始价格并按透明规则计算 8 折参考价。</li>
+        <li><strong>客户端兼容与使用便利性</strong>：关注 Windows、macOS、iOS、Android 与 Linux 主流代理客户端的订阅适配度。</li>
+      </ol>
+
+      <h2>三、资料来源标签规范</h2>
+      <p>为了避免将推测写成事实，本站所有品牌档案与深度测评统一采用五类资料来源标注：</p>
+      <ul>
+        <li><strong>用户提供</strong>：由站长核对并正式录入的套餐价格、流量规格、优惠码、推广链接与专线说明。</li>
+        <li><strong>品牌公开资料</strong>：服务商对外说明的通用客户端接入与基础功能描述。</li>
+        <li><strong>历史资料</strong>：过往周期留存的可参照信息。</li>
+        <li><strong>独立测试</strong>：仅在具备真实可复核测速/监测记录时启用。</li>
+        <li><strong>待核实</strong>：当前尚未取得确切证据的项目（如未公布的线路构成、独立测速与客服响应时长），明确提示消费者先小额验证。</li>
+      </ul>
+
+      <h2>四、商业推广与链接披露</h2>
+      <p>{COMMERCIAL_DISCLOSURE_SHORT}</p>
+      <p>
+        本站所有前往服务商的注册按钮均统一标记 <code>rel="nofollow sponsored noopener"</code> 并在新标签页打开，且不会在未经确认的情况下将推广注册链接包装成“品牌官方主页”。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-hero {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 0 32px;
+  }
+  .about-hero h1 {
+    margin: 10px 0 10px;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    color: var(--navy);
+  }
+  .about-lead {
+    margin: 0;
+    color: var(--text-secondary);
+    max-width: 720px;
+  }
+  .about-content {
+    padding-top: 28px;
+  }
+  .about-card {
+    padding: 32px 36px;
+  }
+  @media (max-width: 640px) {
+    .about-card {
+      padding: 20px 16px;
+    }
+  }
+</style>
