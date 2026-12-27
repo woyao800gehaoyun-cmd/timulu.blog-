@@ -8,7 +8,7 @@ const GUIDES_DIR = path.join(ROOT, 'src', 'content', 'guides');
 const DIST_DIR = path.join(ROOT, 'dist');
 
 const EXPECTED_ORDER = [
-  { rank: 1, name: '光年梯', slug: 'guangnianti', coupon: 'GNT80', iepl: true, url: 'https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu' },
+  { rank: 1, name: '光年梯', slug: 'guangnianti', coupon: 'GNT80', iepl: true, url: 'https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu' },
   { rank: 2, name: '极连云', slug: 'jilianyun', coupon: 'JLY888', iepl: true, url: 'https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW' },
   { rank: 3, name: '快狸', slug: 'kuaili', coupon: 'kl888', iepl: true, url: 'https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY' },
   { rank: 4, name: '边缘节点', slug: 'edgenova', coupon: 'xk808', iepl: false, url: 'https://wep.edgenovaaff.com/#/?code=usOeYuIj' },

@@ -161,6 +161,6 @@ IEPL（国际以太网专线）在网络传输架构上属于点对点的企业�
 
 如果你准备亲自验证光年梯在本地网络下的表现，可通过下方推广入口前往官网查看最新节点公告与实时套餐详情（商业推广链接，结算金额以服务商支付页为准）：
 
-- 前往服务商官网：<a href="https://gnt001.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="noopener noreferrer nofollow sponsored">访问光年梯官方注册页（推广链接）</a>
+- 前往服务商官网：<a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="noopener noreferrer nofollow sponsored">访问光年梯官方注册页（推广链接）</a>
 - 适用优惠码：`GNT80`（常规月付四档与 200GB 不限时套餐参考 8 折；限时年付小包 ¥89/年不参与折上折）
 - 延伸阅读：返回 [光年梯品牌数据卡片](/airports/guangnianti/)，或前往 [三强 IEPL 品牌横向对比](/compare/) 继续权衡。
